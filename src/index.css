@@ -1,0 +1,123 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-cream: #faf7f2;
+  --color-cream-email: #faf5f0;
+  --color-forest: #02220e;
+  --color-burgundy: #701a35;
+  --color-burgundy-deep: #4e122b;
+  --color-burgundy-hover: #3c031d;
+  --color-plum: #5c152b;
+  --color-crimson: #800d34;
+
+  --color-mentor-card: #faf8f5;
+  --color-blush-bg: #ffe4e6;
+  --color-teal-ring: #004748;
+  --color-blush-border: #fecdd3;
+  --color-stone-border: #e7e5e4;
+  --color-gold: #fcd34d;
+
+  --color-charcoal: #1c1917;
+  --color-body: #292524;
+  --color-slate-quote: #111827;
+  --color-stone-muted: #78716c;
+  --color-slate-muted: #4b5563;
+  --color-berry: #831843;
+  --color-mint: #d1fae5;
+  --color-rose: #e11d48;
+  --color-amber: #f59e0b;
+
+  --font-heading: 'Poppins', 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Montserrat', 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-noto: 'Noto Sans', 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: var(--color-cream);
+    color: var(--color-body);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+  }
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Mandatory UTF-8 safe font for ₹, ✦, ✔, and ★ per DESIGN_RULEBOOK.md */
+.font-noto {
+  font-family: var(--font-noto);
+}
+
+/* Dual-tone split accent bars per DESIGN_RULEBOOK.md Section 2.4 */
+.split-bar-light {
+  display: inline-flex;
+  height: 4px;
+  width: 112px;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.split-bar-light::before {
+  content: '';
+  flex: 1;
+  background-color: #e11d48;
+}
+
+.split-bar-light::after {
+  content: '';
+  flex: 1;
+  background-color: #f59e0b;
+}
+
+.split-bar-dark {
+  display: inline-flex;
+  height: 4px;
+  width: 112px;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.split-bar-dark::before {
+  content: '';
+  flex: 1;
+  background-color: #fcd34d;
+}
+
+.split-bar-dark::after {
+  content: '';
+  flex: 1;
+  background-color: #e11d48;
+}
+
+/* Subtle tailoring pattern-drafting dot grid on warm cream light canvas */
+.drafting-grid-bg {
+  background-color: #faf7f2;
+  background-image: radial-gradient(rgba(112, 26, 53, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.pattern-drafting-overlay {
+  background-image:
+    linear-gradient(to right, rgba(112, 26, 53, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(112, 26, 53, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}

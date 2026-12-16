@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "brand": {
+    "academyName": "Svarakshiya Fashion Academy",
+    "mentorHandle": "Saranya_thecouture",
+    "website": "https://svarakshiya.com/",
+    "supportEmail": "info@svarakshiya.com",
+    "socialProof": "60K+ Instagram Followers • 10+ Years of Experience",
+    "missionStatement": "Empowering 1 Million women to master pattern making and garment construction with confidence."
+  },
+  "deckSpec": {
+    "sourcePresentationId": "1A1gTJ9YUjYktJGBuE1G_WOYWT17GAemOPMbxGmMLbXQ",
+    "aspectRatio": "16:9",
+    "widthInches": 10.0,
+    "heightInches": 5.625,
+    "widthEmu": 9144000,
+    "heightEmu": 5143500,
+    "safeMarginsInches": {
+      "left": 0.6,
+      "right": 0.55,
+      "top": 0.34,
+      "bottom": 0.45
+    }
+  },
+  "colors": {
+    "canvas": {
+      "warmCream": "#FAF7F2",
+      "forestGreenDark": "#02220E",
+      "burgundyDark": "#701A35",
+      "emailCreamAlt": "#FAF5F0",
+      "emailBurgundyAlt": "#4E122B"
+    },
+    "surface": {
+      "cardWhite": "#FFFFFF",
+      "mentorCardOffWhite": "#FAF8F5",
+      "burgundyCard": "#701A35",
+      "plumDeepRecessed": "#5C152B",
+      "crimsonEyebrowPill": "#800D34",
+      "blushBackdrop": "#FFE4E6",
+      "portraitTealRing": "#004748",
+      "freePillYellow": "#FCD34D"
+    },
+    "border": {
+      "blushRose": "#FECDD3",
+      "warmStone": "#E7E5E4",
+      "burgundy": "#701A35",
+      "brightGold": "#FCD34D",
+      "emailGoldBorder": "#E5D5C0",
+      "emailGoldAccent": "#C98A1E"
+    },
+    "text": {
+      "headingCharcoal": "#1C1917",
+      "headingBurgundy": "#701A35",
+      "quoteSlate": "#111827",
+      "bodyCharcoal": "#292524",
+      "mutedStone": "#78716C",
+      "mutedSlate": "#4B5563",
+      "berrySubhead": "#831843",
+      "white": "#FFFFFF",
+      "mintSoft": "#D1FAE5",
+      "blushSoft": "#FFE4E6",
+      "blushStrikeDark": "#FECDD3",
+      "goldOnDark": "#FCD34D",
+      "amberCallout": "#F59E0B",
+      "emailBody": "#3D2530"
+    },
+    "accent": {
+      "splitBarLightLeft": "#E11D48",
+      "splitBarLightRight": "#F59E0B",
+      "splitBarDarkLeft": "#FCD34D",
+      "splitBarDarkRight": "#E11D48",
+      "starGold": "#F59E0B",
+      "valueAmber": "#F59E0B"
+    }
+  },
+  "typography": {
+    "families": {
+      "heading": "Poppins",
+      "body": "Montserrat",
+      "rupeeAndSymbolsFallback": "Noto Sans"
+    },
+    "rupeeRenderingRule": "Every text node containing '₹', '✦', '✔', or '★' MUST use Noto Sans (UTF-8 safe) so glyphs never corrupt or fall back inconsistently across Google Slides, HTML, or PDF exports.",
+    "scalePt": {
+      "heroPriceLarge": {
+        "font": "Noto Sans",
+        "weight": 800,
+        "sizePt": 60,
+        "usage": "Offer hero price on light slides (₹3,999/-, ₹1,499/-)"
+      },
+      "heroPriceDarkCard": {
+        "font": "Noto Sans",
+        "weight": 800,
+        "sizePt": 48,
+        "usage": "Closing CTA card price (₹1,499/-)"
+      },
+      "accordionNumeral": {
+        "font": "Poppins",
+        "weight": 800,
+        "sizePt": 44,
+        "usage": "Expanded bonus card numeral (1-10)"
+      },
+      "sectionAnnouncementTitle": {
+        "font": "Poppins",
+        "weight": 800,
+        "sizePt": 36,
+        "usage": "21-Day Challenge: Kurti Mastery headline & operators (+,=)"
+      },
+      "coverHeroTitle": {
+        "font": "Poppins",
+        "weight": 800,
+        "sizePt": 33,
+        "usage": "Cover slide display title"
+      },
+      "totalSummaryPrice": {
+        "font": "Noto Sans",
+        "weight": 800,
+        "sizePt": 32,
+        "usage": "Summary card total bonus value (₹14,991/-)"
+      },
+      "equationTotalPrice": {
+        "font": "Noto Sans",
+        "weight": 800,
+        "sizePt": 30,
+        "usage": "Equation highlight total (₹29,990/-)"
+      },
+      "slideHeading": {
+        "font": "Poppins",
+        "weight": 700,
+        "sizePt": 24,
+        "rangePt": "23-28",
+        "usage": "Slide titles (two-tone #1C1917 + #701A35 on light, #FFFFFF on dark)"
+      },
+      "anchorStrikethrough": {
+        "font": "Noto Sans",
+        "weight": 500,
+        "sizePt": 22,
+        "usage": "Strikethrough anchor price (Total Value: ₹29,990/-)"
+      },
+      "gridNumeral": {
+        "font": "Poppins",
+        "weight": 800,
+        "sizePt": 20,
+        "usage": "Roadmap 01-08 & 2x5 Summary Grid 1-10 numerals"
+      },
+      "cardTitleExpanded": {
+        "font": "Poppins",
+        "weight": 700,
+        "sizePt": 19,
+        "usage": "Expanded bonus card titles"
+      },
+      "collapsedTileNumeral": {
+        "font": "Poppins",
+        "weight": 700,
+        "sizePt": 17,
+        "usage": "Top strip collapsed bonus tiles (1-9)"
+      },
+      "checklistBody": {
+        "font": "Noto Sans",
+        "weight": 500,
+        "sizePt": 14.5,
+        "usage": "Dark slide checkmark items & UPI steps (13.5-14.5pt)"
+      },
+      "bodyCopy": {
+        "font": "Montserrat",
+        "weight": 400,
+        "sizePt": 13.5,
+        "rangePt": "11-14",
+        "usage": "Card descriptions and cover subtitle"
+      },
+      "testimonialQuote": {
+        "font": "Poppins",
+        "weight": 600,
+        "sizePt": 13.5,
+        "usage": "Student review quotes"
+      },
+      "freePillLabel": {
+        "font": "Poppins",
+        "weight": 800,
+        "sizePt": 12.5,
+        "usage": "Yellow FREE pill badge"
+      },
+      "categorySubtitle": {
+        "font": "Montserrat",
+        "weight": 700,
+        "sizePt": 12,
+        "usage": "Section category line under bonus heading"
+      },
+      "eyebrowTag": {
+        "font": "Poppins",
+        "weight": 700,
+        "sizePt": 11.5,
+        "rangePt": "10.5-12",
+        "casing": "UPPERCASE",
+        "usage": "Section eyebrows and pill tags"
+      },
+      "brandHandle": {
+        "font": "Montserrat",
+        "weight": 700,
+        "sizePt": 10.5,
+        "usage": "Saranya_thecouture corner watermark"
+      },
+      "imageCaption": {
+        "font": "Poppins",
+        "weight": 700,
+        "sizePt": 9.5,
+        "casing": "UPPERCASE",
+        "usage": "Uppercase label below right-hand photo panel"
+      },
+      "footerMetadata": {
+        "font": "Montserrat",
+        "weight": 400,
+        "sizePt": 9.5,
+        "usage": "Bottom bar on dark green slides"
+      }
+    }
+  },
+  "geometryAndSpacing": {
+    "topStripeCover": { "heightIn": 0.08, "fill": "#701A35" },
+    "splitUnderlineBar": { "heightIn": 0.04, "segmentWidthIn": 0.55, "rangeIn": "0.50-0.62" },
+    "verticalDivider": { "widthIn": 0.02, "fill": "#FECDD3" },
+    "outlinesPt": {
+      "subtleFrame": 1.0,
+      "standardCard": 1.25,
+      "highlightedCard": 1.5,
+      "portraitDashedRing": 1.74,
+      "heroConversionCard": 2.0,
+      "portraitWhiteRing": 3.49
+    },
+    "components": {
+      "roadmapCard": {
+        "widthIn": 2.55,
+        "heightIn": 1.05,
+        "hGapIn": 0.525,
+        "vGapIn": 0.37,
+        "connectorPt": 2.0
+      },
+      "collapsedTile": { "widthIn": 0.56, "heightIn": 0.48, "gapIn": 0.1, "yIn": 1.32 },
+      "expandedBonusCard": {
+        "xIn": 0.6,
+        "yIn": 2.04,
+        "widthIn": 6.0,
+        "heightIn": 2.66,
+        "numeralColWidthIn": 0.96
+      },
+      "bonusPhotoPanel": { "xIn": 6.82, "yIn": 2.04, "widthIn": 2.6, "heightIn": 2.35 },
+      "freePill": { "widthIn": 0.96, "heightIn": 0.42, "fill": "#FCD34D", "text": "#701A35" },
+      "summaryGridItem": { "widthIn": 3.05, "heightIn": 0.68, "vGapIn": 0.12, "colGapIn": 0.12 },
+      "summaryTotalCard": { "xIn": 6.95, "yIn": 1.11, "widthIn": 2.48, "heightIn": 3.88 },
+      "equationCard": { "widthIn": 2.5, "heightIn": 2.75, "operatorBoxWidthIn": 0.6 },
+      "qrEnrollCard": { "xIn": 6.36, "yIn": 0.88, "widthIn": 3.03, "heightIn": 3.87 },
+      "testimonialCard": { "xIn": 0.6, "yIn": 1.92, "widthIn": 5.35, "heightIn": 2.55 },
+      "mentorPortrait": {
+        "dashedDiameterIn": 2.79,
+        "whiteRingDiameterIn": 2.56,
+        "photoDiameterIn": 2.41,
+        "infoCard": { "widthIn": 3.2, "heightIn": 1.74 }
+      }
+    }
+  },
+  "webAndEmailAlignment": {
+    "emailCanvas": "#FAF5F0",
+    "emailHeaderBurgundy": "#4E122B",
+    "emailButtonHoverBurgundy": "#3C031D",
+    "emailGoldBorder": "#E5D5C0",
+    "emailAccentGold": "#C98A1E",
+    "emailBodyPlumCharcoal": "#3D2530",
+    "emailMutedLink": "#735663",
+    "emailConfirmGreen": "#1F6E43"
+  }
+}
