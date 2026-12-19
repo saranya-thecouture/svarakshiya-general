@@ -1,25 +1,18 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
+import { ChallengePage } from './components/ChallengePage';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
+import { LearningPlatformSection } from './components/LearningPlatformSection';
 import { LegalPage } from './components/LegalPage';
+import { MasterclassSection } from './components/MasterclassSection';
 import { Navbar } from './components/Navbar';
 import { PortalModal, type PortalModalIntent } from './components/PortalModal';
-import { SpotlightSection } from './components/SpotlightSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { COMPLIANCE_ROUTES, type ComplianceRoute } from './config/legal';
-import { BRAND } from './config/platform';
+import { CHALLENGE_ROUTE } from './config/platform';
+import { applyRouteSeo } from './config/seo';
 import { trackPageView } from './lib/analytics';
-
-const ROUTE_TITLES: Record<ComplianceRoute | '/', string> = {
-  '/': `${BRAND.name} — Pattern Making & Garment Construction`,
-  '/pricing': `Pricing — ${BRAND.name}`,
-  '/privacy-policy': `Privacy Policy — ${BRAND.name}`,
-  '/terms': `Terms & Conditions — ${BRAND.name}`,
-  '/cancellation-refund-policy': `Cancellation & Refund Policy — ${BRAND.name}`,
-  '/contact-us': `Contact Us — ${BRAND.name}`,
-  '/about-us': `About Us — ${BRAND.name}`,
-};
 
 function normalizePath(pathname: string): string {
   if (!pathname || pathname === '/') return '/';
@@ -37,12 +30,17 @@ export function App() {
   const [portalModalIntent, setPortalModalIntent] = useState<PortalModalIntent>(null);
 
   const activeComplianceRoute = isComplianceRoute(currentPath) ? currentPath : null;
+  const isChallengeRoute = currentPath === CHALLENGE_ROUTE;
 
   useEffect(() => {
-    const title = activeComplianceRoute ? ROUTE_TITLES[activeComplianceRoute] : ROUTE_TITLES['/'];
-    document.title = title;
-    trackPageView(currentPath, title);
-  }, [activeComplianceRoute, currentPath]);
+    const resolvedPath = isChallengeRoute
+      ? CHALLENGE_ROUTE
+      : activeComplianceRoute
+        ? activeComplianceRoute
+        : '/';
+    const seo = applyRouteSeo(resolvedPath);
+    trackPageView(currentPath, seo.title);
+  }, [activeComplianceRoute, currentPath, isChallengeRoute]);
 
   useEffect(() => {
     const onPopState = () => {
@@ -78,10 +76,16 @@ export function App() {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-cream text-body">
-      <Navbar onNavigate={handleNavigate} onOpenPortalModal={setPortalModalIntent} />
+    <div className="flex min-h-screen flex-col bg-cream text-ink">
+      <Navbar
+        onNavigate={handleNavigate}
+        onOpenPortalModal={setPortalModalIntent}
+        currentPath={currentPath}
+      />
 
-      {activeComplianceRoute ? (
+      {isChallengeRoute ? (
+        <ChallengePage onNavigate={handleNavigate} />
+      ) : activeComplianceRoute ? (
         <LegalPage
           route={activeComplianceRoute}
           onNavigate={handleNavigate}
@@ -90,8 +94,9 @@ export function App() {
       ) : (
         <main className="flex-1">
           <HeroSection onNavigate={handleNavigate} />
+          <LearningPlatformSection onNavigate={handleNavigate} />
+          <MasterclassSection />
           <AboutSection />
-          <SpotlightSection onOpenPortalModal={setPortalModalIntent} />
           <TestimonialsSection />
         </main>
       )}

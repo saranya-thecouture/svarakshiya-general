@@ -40,3 +40,6 @@ desktop.ini
 # Temporary scratch files
 tmp/
 *.tmp
+
+# Local raw master brand assets (unoptimized originals kept outside public/)
+brand-assets/

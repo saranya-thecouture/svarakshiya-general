@@ -266,5 +266,16 @@
     "emailBodyPlumCharcoal": "#3D2530",
     "emailMutedLink": "#735663",
     "emailConfirmGreen": "#1F6E43"
+  },
+  "websitePalette": {
+    "source": "public/images/logo.png + restrained 4-color heritage system (svarakshiya-general)",
+    "cream": "#FAF5EE",
+    "creamMuted": "#F2E9DC",
+    "burgundy": "#4D112A",
+    "burgundyHover": "#390C1E",
+    "gold": "#DEA144",
+    "ink": "#1E1518",
+    "inkMuted": "#5E504B",
+    "surfaceWhite": "#FFFFFF"
   }
 }

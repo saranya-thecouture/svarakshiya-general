@@ -1,0 +1,80 @@
+{
+  "siteOrigin": "https://svarakshiya.com",
+  "siteName": "Svarakshiya Institute of Fashion Technology",
+  "ogImage": "https://svarakshiya.com/images/og-svarakshiya.jpg",
+  "ogImageAlt": "Svarakshiya Institute of Fashion Technology — Pattern Making and Garment Construction led by Saranya Rambhilash",
+  "brandLogo": "https://svarakshiya.com/images/brand-logo.jpg",
+  "routes": {
+    "/": {
+      "title": "Svarakshiya Institute of Fashion Technology — Pattern Making & Garment Construction",
+      "description": "Svarakshiya Institute of Fashion Technology led by Saranya Rambhilash (140K+ Community). Master accurate body measurements, kurti pattern drafting, and custom-fit garment construction.",
+      "canonicalPath": "/"
+    },
+    "/21-day-kurti-mastery-challenge": {
+      "title": "21 Day Kurti Mastery Challenge — Svarakshiya Institute of Fashion Technology",
+      "description": "Join the 21 Day Kurti Mastery Challenge inside the Svarakshiya Learning Platform: 3 modules, 21 daily guided lessons, 3 live mentor Q&As, and 10 exclusive bonus resources worth ₹14,991/- free. Enrol at ₹7,999/-.",
+      "canonicalPath": "/21-day-kurti-mastery-challenge",
+      "courseSchema": {
+        "@context": "https://schema.org",
+        "@type": "Course",
+        "@id": "https://svarakshiya.com/21-day-kurti-mastery-challenge#course",
+        "name": "21 Day Kurti Mastery Challenge",
+        "description": "A 21-day guided online program covering kurti measurements, drafting, cutting, stitching, necklines, sleeves, and finishing with 3 live mentor Q&A sessions and 10 bonus resources.",
+        "url": "https://svarakshiya.com/21-day-kurti-mastery-challenge",
+        "inLanguage": "en",
+        "provider": {
+          "@type": "EducationalOrganization",
+          "name": "Svarakshiya Institute of Fashion Technology",
+          "sameAs": "https://svarakshiya.com/"
+        },
+        "instructor": {
+          "@type": "Person",
+          "name": "Saranya Rambhilash"
+        },
+        "hasCourseInstance": {
+          "@type": "CourseInstance",
+          "courseMode": "online",
+          "courseWorkload": "P21D"
+        },
+        "offers": {
+          "@type": "Offer",
+          "category": "Paid",
+          "price": "7999",
+          "priceCurrency": "INR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://svarakshiya.com/21-day-kurti-mastery-challenge"
+        }
+      }
+    },
+    "/pricing": {
+      "title": "Pricing — Svarakshiya Institute of Fashion Technology",
+      "description": "Transparent INR pricing for the 3-Hour Kurti Pattern Making Masterclass (₹199/-) and the 21-Day Kurti Mastery Challenge (₹7,999/-, complete value ₹22,990/-).",
+      "canonicalPath": "/pricing"
+    },
+    "/about-us": {
+      "title": "About Us — Svarakshiya Institute of Fashion Technology",
+      "description": "Meet Saranya Rambhilash, Founder and Pattern Making Specialist at Svarakshiya Institute of Fashion Technology with 10+ years of experience and a 140K+ learner community.",
+      "canonicalPath": "/about-us"
+    },
+    "/contact-us": {
+      "title": "Contact Us — Svarakshiya Institute of Fashion Technology",
+      "description": "Official learner support, contact details, business hours, and grievance redressal information for Svarakshiya Institute of Fashion Technology.",
+      "canonicalPath": "/contact-us"
+    },
+    "/privacy-policy": {
+      "title": "Privacy Policy — Svarakshiya Institute of Fashion Technology",
+      "description": "How Svarakshiya Institute of Fashion Technology collects, uses, stores, and protects learner data across our website, workshops, and learning platform.",
+      "canonicalPath": "/privacy-policy"
+    },
+    "/terms": {
+      "title": "Terms & Conditions — Svarakshiya Institute of Fashion Technology",
+      "description": "Terms and conditions governing Svarakshiya Institute of Fashion Technology websites, live workshops, digital pattern-making guides, and the student learning platform.",
+      "canonicalPath": "/terms"
+    },
+    "/cancellation-refund-policy": {
+      "title": "Cancellation & Refund Policy — Svarakshiya Institute of Fashion Technology",
+      "description": "Clear cancellation, batch-transfer, and refund guidelines for live online workshops and digital courses from Svarakshiya Institute of Fashion Technology.",
+      "canonicalPath": "/cancellation-refund-policy"
+    }
+  }
+}

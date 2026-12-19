@@ -26,7 +26,7 @@ bun run preview       # Preview production build
 
 Copy `.env.example` to `.env` when configuring production values:
 
-- `VITE_PLATFORM_URL` — Base URL of the student learning platform (e.g., `https://svarakshiya-web.vercel.app` or your custom subdomain). Leave empty while launching soon: **Login**, **Sign Up**, and the **Svarakshiya Learning Platform** card will display a **Launching Soon** badge/modal instead of a broken link.
+- `VITE_PLATFORM_URL` — Base URL of the live student learning platform (defaults to `https://svarakshiya-web-preview.vercel.app`; override when cutting over to your custom subdomain).
 - `VITE_GA_MEASUREMENT_ID` — Optional Google Analytics 4 Measurement ID (e.g., `G-XXXXXXXXXX`). Loaded conditionally only when set.
 
 ## Razorpay Compliance & Business Placeholders

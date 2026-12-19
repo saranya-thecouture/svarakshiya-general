@@ -16,6 +16,7 @@ import {
   PRICING_TIERS,
 } from '../config/legal';
 import { BRAND, MASTERCLASS_URL } from '../config/platform';
+import { HeritageRule } from './AtelierSvgArt';
 
 interface LegalPageProps {
   route: ComplianceRoute;
@@ -28,7 +29,7 @@ function BackToHomeButton({ onNavigate }: { onNavigate: (path: string) => void }
     <button
       type="button"
       onClick={() => onNavigate('/')}
-      className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-stone-border bg-white px-4 py-2 font-heading text-xs font-semibold text-burgundy shadow-xs transition-colors hover:border-burgundy hover:bg-blush-bg/40"
+      className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-gold/65 bg-white px-4 py-2 font-heading text-xs font-semibold text-burgundy shadow-xs transition-colors hover:border-burgundy hover:bg-cream-muted"
     >
       <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
       Back to Home
@@ -45,26 +46,24 @@ export function LegalPage({ route, onNavigate, onOpenPortalModal }: LegalPagePro
             key={tier.name}
             className={`flex flex-col rounded-3xl p-7 shadow-sm sm:p-8 ${
               tier.status === 'available'
-                ? 'border-[1.5px] border-blush-border bg-white'
-                : 'border-2 border-gold bg-burgundy text-white'
+                ? 'border-[1.5px] border-gold/70 bg-white text-ink'
+                : 'border-2 border-gold bg-burgundy text-cream'
             }`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span
                 className={`inline-flex rounded-full px-3.5 py-1 font-heading text-[11px] font-bold tracking-[0.06em] uppercase ${
-                  tier.status === 'available' ? 'bg-crimson text-white' : 'bg-gold text-burgundy'
+                  tier.status === 'available' ? 'bg-burgundy text-cream' : 'bg-gold text-ink'
                 }`}
               >
                 {tier.badge}
               </span>
               <span
                 className={`font-body text-xs font-semibold ${
-                  tier.status === 'available' ? 'text-slate-muted' : 'text-blush-bg'
+                  tier.status === 'available' ? 'text-ink-muted' : 'text-cream/85'
                 }`}
               >
-                {tier.status === 'available'
-                  ? `Currency: ${LEGAL_CONFIG.currency}`
-                  : 'Signed-In Members Only'}
+                {`Currency: ${LEGAL_CONFIG.currency}`}
               </span>
             </div>
 
@@ -80,17 +79,17 @@ export function LegalPage({ route, onNavigate, onOpenPortalModal }: LegalPagePro
               {tier.anchorDisplay && (
                 <span
                   className={`font-noto text-lg font-medium line-through ${
-                    tier.status === 'available' ? 'text-stone-muted' : 'text-blush-border'
+                    tier.status === 'available' ? 'text-ink-muted' : 'text-cream/70'
                   }`}
                 >
                   {tier.anchorDisplay}
                 </span>
               )}
               <span
-                className={`font-extrabold ${
+                className={`font-noto font-extrabold ${
                   tier.status === 'available'
-                    ? 'font-noto text-3xl text-burgundy sm:text-4xl'
-                    : 'font-heading text-2xl text-gold sm:text-3xl'
+                    ? 'text-3xl text-burgundy sm:text-4xl'
+                    : 'text-3xl text-gold sm:text-4xl'
                 }`}
               >
                 {tier.priceDisplay}
@@ -99,7 +98,7 @@ export function LegalPage({ route, onNavigate, onOpenPortalModal }: LegalPagePro
 
             <p
               className={`mt-2 font-body text-xs leading-relaxed ${
-                tier.status === 'available' ? 'text-slate-muted' : 'text-blush-bg/90'
+                tier.status === 'available' ? 'text-ink-muted' : 'text-cream/85'
               }`}
             >
               {tier.billingNote}
@@ -107,7 +106,7 @@ export function LegalPage({ route, onNavigate, onOpenPortalModal }: LegalPagePro
 
             <p
               className={`mt-4 font-body text-sm leading-relaxed ${
-                tier.status === 'available' ? 'text-body' : 'text-blush-bg'
+                tier.status === 'available' ? 'text-ink' : 'text-cream/90'
               }`}
             >
               {tier.description}
@@ -117,16 +116,14 @@ export function LegalPage({ route, onNavigate, onOpenPortalModal }: LegalPagePro
               {tier.features.map((feat) => (
                 <li key={feat} className="flex items-start gap-2.5">
                   <span
-                    className={`font-noto mt-0.5 shrink-0 text-sm leading-none font-bold ${
-                      tier.status === 'available' ? 'text-amber' : 'text-gold'
-                    }`}
+                    className="font-noto mt-0.5 shrink-0 text-sm leading-none font-bold text-gold"
                     aria-hidden="true"
                   >
                     ✔
                   </span>
                   <span
                     className={`font-noto text-sm leading-snug ${
-                      tier.status === 'available' ? 'text-body' : 'text-white/95'
+                      tier.status === 'available' ? 'text-ink' : 'text-cream/95'
                     }`}
                   >
                     {feat}
@@ -136,10 +133,22 @@ export function LegalPage({ route, onNavigate, onOpenPortalModal }: LegalPagePro
             </ul>
 
             <div className="mt-auto pt-7">
-              {tier.ctaHref ? (
+              {tier.internalRoute ? (
+                <a
+                  href={tier.internalRoute}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onNavigate(tier.internalRoute!);
+                  }}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 font-heading text-sm font-extrabold text-ink transition-opacity hover:brightness-105"
+                >
+                  {tier.ctaLabel}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              ) : tier.ctaHref ? (
                 <a
                   href={tier.ctaHref}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-burgundy px-6 py-3.5 font-heading text-sm font-bold text-white transition-colors hover:bg-burgundy-hover"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-burgundy px-6 py-3.5 font-heading text-sm font-bold text-cream transition-colors hover:bg-burgundy-hover"
                 >
                   {tier.ctaLabel}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -148,7 +157,7 @@ export function LegalPage({ route, onNavigate, onOpenPortalModal }: LegalPagePro
                 <button
                   type="button"
                   onClick={() => onOpenPortalModal('courses')}
-                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 font-heading text-sm font-extrabold text-burgundy transition-opacity hover:opacity-95"
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 font-heading text-sm font-extrabold text-ink transition-opacity hover:brightness-105"
                 >
                   {tier.ctaLabel}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -159,11 +168,11 @@ export function LegalPage({ route, onNavigate, onOpenPortalModal }: LegalPagePro
         ))}
       </div>
 
-      <div className="mt-8 rounded-2xl border border-stone-border bg-white p-6 shadow-xs sm:p-7">
-        <h3 className="font-heading text-lg font-bold text-charcoal">
+      <div className="mt-8 rounded-2xl border border-gold/55 bg-white p-6 shadow-xs sm:p-7">
+        <h3 className="font-heading text-lg font-bold text-burgundy">
           Payment Transparency &amp; Digital Delivery
         </h3>
-        <ul className="mt-3 space-y-2 font-body text-sm leading-relaxed text-body">
+        <ul className="mt-3 space-y-2 font-body text-sm leading-relaxed text-ink">
           <li>
             • All listed prices are displayed in Indian Rupees (
             <span className="font-noto font-semibold">INR / ₹</span>) unless explicitly shown
@@ -188,102 +197,100 @@ export function LegalPage({ route, onNavigate, onOpenPortalModal }: LegalPagePro
 
   const renderContact = () => (
     <div className="mt-8 grid gap-6 lg:grid-cols-12">
-      <div className="rounded-3xl border border-stone-border bg-white p-7 shadow-sm sm:p-8 lg:col-span-7">
+      <div className="rounded-3xl border border-gold/60 bg-white p-7 shadow-sm sm:p-8 lg:col-span-7">
         <h2 className="font-heading text-xl font-bold text-burgundy">Get in Touch With Us</h2>
-        <p className="mt-2 font-body text-sm leading-relaxed text-body">
+        <p className="mt-2 font-body text-sm leading-relaxed text-ink">
           Reach out for workshop registration help, payment confirmations, digital access queries,
           or billing/refund assistance. We respond as promptly as possible during business hours.
         </p>
 
         <div className="mt-6 space-y-4">
-          <div className="flex items-start gap-3.5 rounded-2xl border border-stone-border bg-cream p-4">
-            <Mail className="mt-0.5 h-5 w-5 shrink-0 text-burgundy" aria-hidden="true" />
+          <div className="flex items-start gap-3.5 rounded-2xl border border-gold/45 bg-cream p-4">
+            <Mail className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
             <div>
-              <p className="font-heading text-xs font-bold tracking-[0.06em] text-berry uppercase">
+              <p className="font-heading text-xs font-bold tracking-[0.06em] text-burgundy uppercase">
                 Support Email
               </p>
               <a
                 href={`mailto:${LEGAL_CONFIG.supportEmail}`}
-                className="mt-0.5 inline-block font-body text-sm font-semibold text-charcoal hover:text-burgundy"
+                className="mt-0.5 inline-block font-body text-sm font-semibold text-ink hover:text-burgundy"
               >
                 {LEGAL_CONFIG.supportEmail}
               </a>
             </div>
           </div>
 
-          <div className="flex items-start gap-3.5 rounded-2xl border border-stone-border bg-cream p-4">
-            <Phone className="mt-0.5 h-5 w-5 shrink-0 text-burgundy" aria-hidden="true" />
+          <div className="flex items-start gap-3.5 rounded-2xl border border-gold/45 bg-cream p-4">
+            <Phone className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
             <div>
-              <p className="font-heading text-xs font-bold tracking-[0.06em] text-berry uppercase">
+              <p className="font-heading text-xs font-bold tracking-[0.06em] text-burgundy uppercase">
                 Phone / WhatsApp Support
               </p>
-              <p className="mt-0.5 font-body text-sm font-medium text-charcoal">
+              <p className="mt-0.5 font-body text-sm font-medium text-ink">
                 {LEGAL_CONFIG.supportPhone}
               </p>
             </div>
           </div>
 
-          <div className="flex items-start gap-3.5 rounded-2xl border border-stone-border bg-cream p-4">
-            <Clock className="mt-0.5 h-5 w-5 shrink-0 text-burgundy" aria-hidden="true" />
+          <div className="flex items-start gap-3.5 rounded-2xl border border-gold/45 bg-cream p-4">
+            <Clock className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
             <div>
-              <p className="font-heading text-xs font-bold tracking-[0.06em] text-berry uppercase">
+              <p className="font-heading text-xs font-bold tracking-[0.06em] text-burgundy uppercase">
                 Support Hours
               </p>
-              <p className="mt-0.5 font-body text-sm text-charcoal">{LEGAL_CONFIG.supportHours}</p>
+              <p className="mt-0.5 font-body text-sm text-ink">{LEGAL_CONFIG.supportHours}</p>
             </div>
           </div>
 
-          <div className="flex items-start gap-3.5 rounded-2xl border border-stone-border bg-cream p-4">
-            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-burgundy" aria-hidden="true" />
+          <div className="flex items-start gap-3.5 rounded-2xl border border-gold/45 bg-cream p-4">
+            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
             <div>
-              <p className="font-heading text-xs font-bold tracking-[0.06em] text-berry uppercase">
+              <p className="font-heading text-xs font-bold tracking-[0.06em] text-burgundy uppercase">
                 Registered Operating Address
               </p>
-              <p className="mt-0.5 font-body text-sm text-charcoal">
-                {LEGAL_CONFIG.operatingAddress}
-              </p>
+              <p className="mt-0.5 font-body text-sm text-ink">{LEGAL_CONFIG.operatingAddress}</p>
             </div>
           </div>
         </div>
       </div>
 
       <aside className="flex flex-col gap-6 lg:col-span-5">
-        <div className="rounded-3xl border border-blush-border bg-white p-7 shadow-sm">
+        <div className="rounded-3xl border border-gold/60 bg-white p-7 shadow-sm">
           <div className="flex items-center gap-2 text-burgundy">
-            <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+            <ShieldCheck className="h-5 w-5 text-gold" aria-hidden="true" />
             <h3 className="font-heading text-base font-bold">Business &amp; Grievance Details</h3>
           </div>
-          <dl className="mt-4 space-y-3 font-body text-xs leading-relaxed text-body">
+          <dl className="mt-4 space-y-3 font-body text-xs leading-relaxed text-ink">
             <div>
-              <dt className="font-bold text-charcoal">Brand Name</dt>
+              <dt className="font-bold text-burgundy">Brand Name</dt>
               <dd>{LEGAL_CONFIG.organizationName}</dd>
             </div>
             <div>
-              <dt className="font-bold text-charcoal">Legal Entity</dt>
+              <dt className="font-bold text-burgundy">Legal Entity</dt>
               <dd>{LEGAL_CONFIG.legalEntityName}</dd>
             </div>
             <div>
-              <dt className="font-bold text-charcoal">Grievance Officer</dt>
+              <dt className="font-bold text-burgundy">Grievance Officer</dt>
               <dd>{LEGAL_CONFIG.grievanceOfficerName}</dd>
             </div>
             <div>
-              <dt className="font-bold text-charcoal">Jurisdiction</dt>
+              <dt className="font-bold text-burgundy">Jurisdiction</dt>
               <dd>{LEGAL_CONFIG.jurisdictionCity}</dd>
             </div>
           </dl>
         </div>
 
-        <div className="rounded-3xl border-2 border-gold bg-burgundy p-7 text-white shadow-sm">
+        <div className="rounded-3xl border-2 border-gold bg-burgundy p-7 text-cream shadow-sm">
           <h3 className="font-heading text-base font-bold text-gold">Official Channels</h3>
-          <p className="mt-2 font-body text-xs leading-relaxed text-blush-bg">
+          <p className="mt-2 font-body text-xs leading-relaxed text-cream/90">
             Connect with {BRAND.mentorName} and our {BRAND.community} on Instagram and YouTube.
           </p>
           <div className="mt-4 flex flex-wrap gap-2.5">
             <a
               href={BRAND.instagramUrl}
               target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-plum px-4 py-2 font-heading text-xs font-semibold text-white transition-colors hover:text-gold"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-burgundy-hover px-4 py-2 font-heading text-xs font-semibold text-cream transition-colors hover:border-gold hover:text-gold"
             >
               <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
               Instagram
@@ -291,8 +298,8 @@ export function LegalPage({ route, onNavigate, onOpenPortalModal }: LegalPagePro
             <a
               href={BRAND.youtubeUrl}
               target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-plum px-4 py-2 font-heading text-xs font-semibold text-white transition-colors hover:text-gold"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-burgundy-hover px-4 py-2 font-heading text-xs font-semibold text-cream transition-colors hover:border-gold hover:text-gold"
             >
               <Youtube className="h-3.5 w-3.5" aria-hidden="true" />
               YouTube
@@ -305,59 +312,66 @@ export function LegalPage({ route, onNavigate, onOpenPortalModal }: LegalPagePro
 
   const renderAboutUs = () => (
     <div className="mt-8 grid items-start gap-8 lg:grid-cols-12">
-      <div className="rounded-3xl border border-stone-border bg-white p-7 shadow-sm sm:p-9 lg:col-span-8">
+      <div className="rounded-3xl border border-gold/60 bg-white p-7 shadow-sm sm:p-9 lg:col-span-8">
         <h2 className="font-heading text-2xl font-bold text-burgundy">
           About {LEGAL_CONFIG.organizationName}
         </h2>
-        <p className="mt-4 font-body text-sm leading-relaxed text-body sm:text-[15px]">
+        <p className="mt-4 font-body text-sm leading-relaxed text-ink sm:text-[15px]">
           {LEGAL_CONFIG.organizationName} is an online fashion education institute founded and led
-          by <strong className="font-semibold text-charcoal">{BRAND.mentorName}</strong> (
+          by <strong className="font-semibold text-burgundy">{BRAND.mentorName}</strong> (
           {BRAND.mentorInstagramHandle}), a {BRAND.role} with {BRAND.experience} in fashion
           designing, pattern making, and garment construction.
         </p>
-        <p className="mt-4 font-body text-sm leading-relaxed text-body sm:text-[15px]">
+        <p className="mt-4 font-body text-sm leading-relaxed text-ink-muted sm:text-[15px]">
           Our curriculum breaks down technical pattern-drafting formulas into clear, repeatable
           steps—helping homemakers, home tailors, boutique owners, and aspiring fashion designers
           draft well-fitted kurtis and custom garments with confidence.
         </p>
-        <blockquote className="mt-6 rounded-2xl border border-blush-border bg-cream p-5 font-body text-sm italic font-medium leading-relaxed text-burgundy">
+        <blockquote className="mt-6 rounded-2xl border border-dashed border-gold bg-cream-muted/85 p-5 font-body text-sm font-medium leading-relaxed italic text-burgundy">
           “{BRAND.mission}”
         </blockquote>
         <div className="mt-7 flex flex-wrap gap-3">
           <a
             href={MASTERCLASS_URL}
-            className="inline-flex items-center gap-2 rounded-full bg-burgundy px-6 py-3 font-heading text-sm font-bold text-white transition-colors hover:bg-burgundy-hover"
+            className="inline-flex items-center gap-2 rounded-full bg-burgundy px-6 py-3 font-heading text-sm font-bold text-cream transition-colors hover:bg-burgundy-hover"
           >
             Explore the Masterclass
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
-          <button
-            type="button"
-            onClick={() => onNavigate('/contact-us')}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-burgundy/40 bg-white px-6 py-3 font-heading text-sm font-semibold text-burgundy transition-colors hover:border-burgundy hover:bg-blush-bg/40"
+          <a
+            href="/contact-us"
+            onClick={(event) => {
+              event.preventDefault();
+              onNavigate('/contact-us');
+            }}
+            className="inline-flex items-center gap-2 rounded-full border border-gold/70 bg-white px-6 py-3 font-heading text-sm font-semibold text-burgundy transition-colors hover:border-burgundy hover:bg-cream-muted"
           >
             Contact Us
-          </button>
+          </a>
         </div>
       </div>
 
-      <div className="flex flex-col items-center rounded-3xl border-2 border-gold bg-forest p-7 text-center text-white shadow-md lg:col-span-4">
+      <div className="flex flex-col items-center rounded-3xl border-2 border-gold bg-burgundy p-7 text-center text-cream shadow-md lg:col-span-4">
         <div className="rounded-full border-2 border-dashed border-gold p-2.5">
-          <div className="rounded-full border-4 border-white bg-teal-ring p-0.5">
+          <div className="rounded-full border-4 border-white bg-burgundy-hover p-0.5">
             <img
               src="/images/saranya-mentor-navy.jpg"
               alt={BRAND.mentorName}
+              width={682}
+              height={1024}
+              loading="lazy"
+              decoding="async"
               className="h-44 w-44 rounded-full object-cover object-top"
             />
           </div>
         </div>
         <h3 className="mt-5 font-heading text-xl font-bold text-gold">{BRAND.mentorName}</h3>
-        <p className="mt-1 font-body text-xs font-semibold text-mint">
+        <p className="mt-1 font-body text-xs font-semibold text-cream/90">
           {BRAND.mentorInstagramHandle}
         </p>
-        <p className="mt-2 font-body text-xs leading-relaxed text-white/90">{BRAND.role}</p>
+        <p className="mt-2 font-body text-xs leading-relaxed text-cream/85">{BRAND.role}</p>
         <p className="mt-1 font-body text-xs font-bold text-white">{BRAND.experience}</p>
-        <span className="mt-4 inline-flex rounded-full bg-gold px-3.5 py-1 font-heading text-[11px] font-extrabold text-burgundy uppercase">
+        <span className="mt-4 inline-flex rounded-full bg-gold px-3.5 py-1 font-heading text-[11px] font-extrabold text-ink uppercase">
           {BRAND.community}
         </span>
       </div>
@@ -369,12 +383,12 @@ export function LegalPage({ route, onNavigate, onOpenPortalModal }: LegalPagePro
   ) => {
     const doc = LEGAL_DOCUMENTS[docKey];
     return (
-      <div className="mt-8 rounded-3xl border border-stone-border bg-white p-7 shadow-sm sm:p-10">
+      <div className="mt-8 rounded-3xl border border-gold/60 bg-white p-7 shadow-sm sm:p-10">
         <div className="space-y-7">
           {doc.sections.map((section) => (
             <section
               key={section.heading}
-              className="border-b border-stone-border/70 pb-6 last:border-b-0 last:pb-0"
+              className="border-b border-gold/30 pb-6 last:border-b-0 last:pb-0"
             >
               <h2 className="font-heading text-lg font-bold text-burgundy sm:text-xl">
                 {section.heading}
@@ -382,7 +396,7 @@ export function LegalPage({ route, onNavigate, onOpenPortalModal }: LegalPagePro
               {section.paragraphs?.map((p) => (
                 <p
                   key={p}
-                  className="mt-3 font-noto text-sm leading-relaxed text-body sm:text-[15px]"
+                  className="mt-3 font-noto text-sm leading-relaxed text-ink sm:text-[15px]"
                 >
                   {p}
                 </p>
@@ -392,12 +406,12 @@ export function LegalPage({ route, onNavigate, onOpenPortalModal }: LegalPagePro
                   {section.bullets.map((b) => (
                     <li key={b} className="flex items-start gap-2.5">
                       <span
-                        className="font-noto mt-1 shrink-0 text-xs leading-none text-amber"
+                        className="font-noto mt-1 shrink-0 text-xs leading-none text-gold"
                         aria-hidden="true"
                       >
                         ✦
                       </span>
-                      <span className="font-noto text-sm leading-relaxed text-body">{b}</span>
+                      <span className="font-noto text-sm leading-relaxed text-ink">{b}</span>
                     </li>
                   ))}
                 </ul>
@@ -432,25 +446,25 @@ export function LegalPage({ route, onNavigate, onOpenPortalModal }: LegalPagePro
   }
 
   return (
-    <main className="drafting-grid-bg min-h-[70vh] py-12 sm:py-16">
-      <div className="mx-auto max-w-5xl px-5 sm:px-6 lg:px-8">
+    <main className="heritage-cream-bg min-h-[70vh] py-12 sm:py-16">
+      <div className="stage-fade mx-auto max-w-5xl px-5 sm:px-6 lg:px-8">
         <BackToHomeButton onNavigate={onNavigate} />
 
         <div className="mt-7">
-          <p className="font-heading text-xs font-bold tracking-[0.12em] text-berry uppercase">
+          <p className="font-heading text-xs font-bold tracking-[0.12em] text-burgundy uppercase">
             {eyebrow}
           </p>
-          <h1 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-charcoal sm:text-4xl">
+          <h1 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-burgundy sm:text-4xl">
             {title}
           </h1>
           <div className="mt-4">
-            <span className="split-bar-light" aria-hidden="true" />
+            <HeritageRule />
           </div>
-          <p className="mt-4 max-w-3xl font-body text-sm leading-relaxed text-slate-muted sm:text-[15px]">
+          <p className="mt-4 max-w-3xl font-body text-sm leading-relaxed text-ink-muted sm:text-[15px]">
             {summary}
           </p>
           {route !== '/pricing' && route !== '/about-us' && (
-            <p className="mt-2 font-body text-xs font-medium text-stone-muted">
+            <p className="mt-2 font-body text-xs font-medium text-ink-muted">
               Last updated: {LEGAL_CONFIG.effectiveDate}
             </p>
           )}
@@ -464,7 +478,7 @@ export function LegalPage({ route, onNavigate, onOpenPortalModal }: LegalPagePro
           route === '/cancellation-refund-policy') &&
           renderPolicyDoc(route)}
 
-        <div className="mt-10 flex items-center justify-between gap-4 border-t border-stone-border pt-6">
+        <div className="mt-10 flex items-center justify-between gap-4 border-t border-gold/40 pt-6">
           <BackToHomeButton onNavigate={onNavigate} />
           <a
             href={`mailto:${LEGAL_CONFIG.supportEmail}`}

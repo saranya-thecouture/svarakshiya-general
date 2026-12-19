@@ -1,4 +1,5 @@
-import { BRAND, MASTERCLASS_URL } from './platform';
+import { CHALLENGE_PRICING } from '../data/challenge';
+import { BRAND, CHALLENGE_ROUTE, MASTERCLASS_URL } from './platform';
 
 export type ComplianceRoute =
   | '/pricing'
@@ -30,7 +31,7 @@ export const LEGAL_CONFIG = {
   supportHours: 'Monday to Saturday, 10:00 AM – 6:00 PM IST',
   grievanceOfficerName: '[Grievance Officer Name]',
   jurisdictionCity: '[City, State, India]',
-  effectiveDate: 'December 15, 2026',
+  effectiveDate: 'December 17, 2026',
   currency: 'INR',
 } as const;
 
@@ -48,9 +49,10 @@ export interface PricingTier {
   billingNote: string;
   description: string;
   features: string[];
-  status: 'available' | 'launching-soon';
+  status: 'available' | 'featured';
   ctaLabel: string;
   ctaHref?: string;
+  internalRoute?: string;
 }
 
 export const PRICING_TIERS: PricingTier[] = [
@@ -67,28 +69,29 @@ export const PRICING_TIERS: PricingTier[] = [
       '3 hours of step-by-step live instruction with Saranya Rambhilash',
       'Body measurement, back/front kurti drafting, and sleeve clarity',
       'Live Q&A to resolve individual fitting and armhole doubts',
-      'Digital bonus resource guides delivered after attending the live session',
+      '5 attendance bonus guides (Worth ₹6,995/-) delivered after live session',
     ],
     status: 'available',
     ctaLabel: 'Explore the Masterclass',
     ctaHref: MASTERCLASS_URL,
   },
   {
-    name: '21-Day Kurti Mastery Challenge & Learning Platform',
-    badge: 'Launching Soon',
-    priceDisplay: 'Members-Only Access',
-    billingNote:
-      'Program pricing is visible exclusively inside the Student Learning Platform after sign-up.',
+    name: '21-Day Kurti Mastery Challenge',
+    badge: 'Live on Learning Platform',
+    priceDisplay: CHALLENGE_PRICING.actualPrice,
+    anchorDisplay: CHALLENGE_PRICING.strikethroughValue,
+    billingNote: `Complete program value ${CHALLENGE_PRICING.strikethroughValue} • Includes 21-day curriculum + ${CHALLENGE_PRICING.bonusCount} Bonus Resources worth ${CHALLENGE_PRICING.bonusTotalValue} — Free`,
     description:
-      'Structured self-paced recorded courses, cohort challenges, pattern drafting reference materials, and guided community support inside the Svarakshiya Learning Platform.',
+      'A 21-day guided challenge covering kurti measurements, drafting, cutting, stitching, and finishing—one lesson a day inside the Svarakshiya Learning Platform with live Q&A after every module.',
     features: [
-      'On-demand structured video lessons with guided practice milestones',
-      'Downloadable measurement charts, handbooks, and drafting references',
-      'Private student community & moderated Q&A support channels',
-      'Full program pricing & enrolment options available inside your signed-in portal',
+      '3 structured modules & 21 daily guided lessons with progress tracking',
+      'Downloadable measurement charts, handbooks & reference resources',
+      'Private community feed, weekly channels (Week 1–3) & direct messages',
+      '10 exclusive bonus resources + 3 live mentor Q&A sessions included',
     ],
-    status: 'launching-soon',
-    ctaLabel: 'Portal Launching Soon',
+    status: 'featured',
+    ctaLabel: 'Explore 21-Day Challenge',
+    internalRoute: CHALLENGE_ROUTE,
   },
 ];
 
@@ -104,7 +107,7 @@ export const LEGAL_DOCUMENTS: Record<
   '/privacy-policy': {
     eyebrow: 'Legal & Data Protection',
     title: 'Privacy Policy',
-    summary: `How ${LEGAL_CONFIG.organizationName} collects, uses, stores, and safeguards personal information across our website, live workshops, and digital learning programs.`,
+    summary: `How ${LEGAL_CONFIG.organizationName} collects, uses, stores, and safeguards personal information across our website, live workshops, and digital learning platform.`,
     sections: [
       {
         heading: '1. Information We Collect',
@@ -157,7 +160,7 @@ export const LEGAL_DOCUMENTS: Record<
   '/terms': {
     eyebrow: 'Legal Agreement',
     title: 'Terms & Conditions',
-    summary: `Terms governing your access to ${LEGAL_CONFIG.organizationName} websites, live workshops, digital pattern-making guides, and upcoming online learning platform.`,
+    summary: `Terms governing your access to ${LEGAL_CONFIG.organizationName} websites, live workshops, digital pattern-making guides, and the Svarakshiya Learning Platform.`,
     sections: [
       {
         heading: '1. Acceptance of Terms',
@@ -244,7 +247,7 @@ export const LEGAL_DOCUMENTS: Record<
       {
         heading: '5. Refund Processing Timeline',
         paragraphs: [
-          `Approved refunds are initiated back to the original payment method via Razorpay within 5–7 business days of verification. Depending on your bank or card issuer (including international cards), the credit may take an additional 3–7 business days to reflect.`,
+          'Approved refunds are initiated back to the original payment method via Razorpay within 5–7 business days of verification. Depending on your bank or card issuer (including international cards), the credit may take an additional 3–7 business days to reflect.',
         ],
       },
       {
