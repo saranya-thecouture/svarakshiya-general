@@ -1,107 +1,83 @@
-import {
-  ArrowRight,
-  BookOpen,
-  CheckCircle2,
-  FileDown,
-  HeadphonesIcon,
-  LayoutDashboard,
-  MessageSquare,
-  PlayCircle,
-  Users,
-} from 'lucide-react';
-import { CHALLENGE_MODULES, CHALLENGE_PRICING, PLATFORM_FEATURES } from '../data/challenge';
+import { ArrowRight, BookOpen } from 'lucide-react';
+import { CHALLENGE_MODULES, CHALLENGE_PRICING } from '../data/challenge';
 import { CHALLENGE_ROUTE, platformRoutes } from '../config/platform';
 import { useReveal } from '../hooks/useReveal';
 import { HeritageRule } from './AtelierSvgArt';
-import { LotusMedallionDivider, PaisleyCorner, PeacockFlourishMotif } from './HeritageMotifs';
+import { LotusMedallionDivider, PaisleyCorner } from './HeritageMotifs';
 
 interface LearningPlatformSectionProps {
   onNavigate: (path: string, sectionId?: string) => void;
 }
 
-const FEATURE_ICONS = {
-  lessons: PlayCircle,
-  progress: LayoutDashboard,
-  resources: FileDown,
-  community: Users,
-  messages: MessageSquare,
-  support: HeadphonesIcon,
-} as const;
-
 export function LearningPlatformSection({ onNavigate }: LearningPlatformSectionProps) {
-  const { ref: headRef, isVisible: headVisible } = useReveal<HTMLDivElement>();
   const { ref: cardRef, isVisible: cardVisible } = useReveal<HTMLDivElement>();
-  const { ref: learnRef, isVisible: learnVisible } = useReveal<HTMLDivElement>();
-  const { ref: getRef, isVisible: getVisible } = useReveal<HTMLDivElement>();
 
   return (
     <section
       id="platform"
-      className="heritage-cream-bg relative scroll-mt-16"
+      className="heritage-cream-bg relative scroll-mt-24 text-ink"
       aria-labelledby="platform-heading"
     >
-      <div className="mx-auto max-w-6xl px-5 pt-16 pb-14 sm:px-6 sm:pt-20 sm:pb-20 lg:px-8">
-        {/* Section Heading */}
-        <div
-          ref={headRef}
-          className={`reveal-up mx-auto max-w-3xl text-center ${headVisible ? 'is-visible' : ''}`}
-        >
-          <PeacockFlourishMotif className="mx-auto mb-3 h-11 w-auto text-gold" />
-          <p className="font-heading text-xs font-bold tracking-[0.12em] text-burgundy uppercase">
-            Now Live • Dedicated Student Portal
-          </p>
-          <h2
-            id="platform-heading"
-            className="mt-2.5 font-heading text-3xl font-bold tracking-tight text-burgundy sm:text-[2.35rem]"
-          >
-            Svarakshiya Learning Platform
-          </h2>
-          <div className="mt-4 flex justify-center">
-            <HeritageRule />
-          </div>
-          <p className="mt-4 font-body text-sm leading-relaxed text-ink-muted sm:text-[15.5px]">
-            Your complete digital fashion studio—bringing structured courses, downloadable drafting
-            charts, progress tracking, community channels, and live mentor Q&amp;A under one roof.
-          </p>
-        </div>
+      <div className="pt-2 pb-2 text-gold">
+        <LotusMedallionDivider />
+      </div>
 
-        {/* Hero Exposure Card: Flagship Learning Platform Showcase */}
+      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div
           ref={cardRef}
-          className={`reveal-up relative mt-11 overflow-hidden rounded-3xl border-2 border-gold bg-burgundy text-cream shadow-[0_28px_64px_-24px_rgba(77,17,42,0.45)] ${
+          className={`reveal-up relative overflow-hidden rounded-3xl border-2 border-gold/80 bg-burgundy text-cream shadow-[0_28px_64px_-24px_rgba(77,17,42,0.45)] ${
             cardVisible ? 'is-visible' : ''
           }`}
         >
-          <PaisleyCorner position="top-left" className="h-14 w-14 text-gold" />
-          <PaisleyCorner position="bottom-right" className="h-14 w-14 text-gold" />
+          <PaisleyCorner position="top-left" className="h-14 w-14 text-gold/80" />
+          <PaisleyCorner position="bottom-right" className="h-14 w-14 text-gold/80" />
 
-          <div className="relative z-10 grid items-center gap-8 p-7 sm:p-10 lg:grid-cols-12 lg:gap-10">
-            {/* Left Copy & CTAs */}
+          <div className="relative z-10 grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:gap-10">
+            {/* Left Copy, Weekly Outcomes & Actions */}
             <div className="lg:col-span-7">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-gold px-3.5 py-1 font-heading text-[11px] font-extrabold tracking-[0.06em] text-ink uppercase">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-cream px-3.5 py-1 font-heading text-[10.5px] font-bold tracking-[0.06em] text-burgundy uppercase">
                   <span
-                    className="pulse-dot inline-block h-2 w-2 rounded-full bg-burgundy"
+                    className="pulse-dot inline-block h-2 w-2 rounded-full bg-gold"
                     aria-hidden="true"
                   />
-                  Platform Live
-                </span>
-                <span className="rounded-full border border-gold/40 bg-burgundy-hover px-3.5 py-1 font-heading text-[11px] font-bold tracking-[0.06em] text-cream uppercase">
-                  Courses • Community • Support
+                  Inside the Learning Platform
                 </span>
               </div>
 
-              <h3 className="mt-5 font-heading text-2xl leading-snug font-extrabold text-white sm:text-[2rem]">
-                Featured Inside: <span className="text-gold">21 Day Kurti Mastery Challenge</span>
-              </h3>
+              <h2
+                id="platform-heading"
+                className="mt-4 font-heading text-2xl leading-snug font-extrabold text-white sm:text-[2.1rem]"
+              >
+                21 Day Kurti Mastery Challenge
+              </h2>
 
-              <p className="mt-3 max-w-xl font-body text-sm leading-relaxed text-cream/90 sm:text-[15px]">
-                A 21-day guided challenge covering kurti measurements, drafting, cutting, stitching,
-                and finishing—one lesson a day, with a live mentor Q&amp;A at the end of every
-                module.
+              <div className="mt-3.5">
+                <HeritageRule />
+              </div>
+
+              <p className="mt-4 max-w-xl font-body text-sm leading-relaxed text-cream/92 sm:text-[15px]">
+                Three weeks of guided practice delivered inside the Svarakshiya Learning Platform —
+                18 recorded lessons, 3 Live Zoom Q&amp;As, and 45 days of lesson &amp; community
+                access.
               </p>
 
-              {/* Public Pricing Callout (₹22,990/- strikethrough -> ₹7,999/-) */}
+              {/* 3 Concise Weekly Outcomes (replaces full 21-day list & 6-card grid on homepage) */}
+              <ol className="mt-5 space-y-2.5">
+                {CHALLENGE_MODULES.map((mod) => (
+                  <li key={mod.id} className="flex items-start gap-3">
+                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-gold/20 font-heading text-[11px] font-bold text-gold">
+                      {mod.number}
+                    </span>
+                    <span className="font-body text-sm leading-snug text-cream/95">
+                      <strong className="font-semibold text-white">{mod.weekLabel}:</strong>{' '}
+                      {mod.outcome}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+
+              {/* Public Pricing & Bonus Summary */}
               <div className="mt-6 flex flex-wrap items-baseline gap-3">
                 <span className="font-noto text-lg font-medium text-cream/70 line-through">
                   {CHALLENGE_PRICING.strikethroughValue}
@@ -115,18 +91,19 @@ export function LearningPlatformSection({ onNavigate }: LearningPlatformSectionP
                 </span>
               </div>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              {/* Single Dominant Action on Burgundy: Cream button w/ Burgundy text */}
+              <div className="mt-6 flex flex-wrap items-center gap-4">
                 <a
-                  href={CHALLENGE_ROUTE}
+                  href={`${CHALLENGE_ROUTE}#syllabus`}
                   onClick={(event) => {
                     event.preventDefault();
-                    onNavigate(CHALLENGE_ROUTE);
+                    onNavigate(CHALLENGE_ROUTE, 'syllabus');
                   }}
-                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 font-heading text-sm font-extrabold text-ink shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105"
+                  className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-cream px-7 py-3 font-heading text-sm font-bold text-burgundy shadow-md transition-all hover:-translate-y-0.5 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                 >
-                  Explore 21-Day Challenge
+                  View the full 21-day syllabus
                   <ArrowRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                    className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </a>
@@ -134,26 +111,26 @@ export function LearningPlatformSection({ onNavigate }: LearningPlatformSectionP
                 {platformRoutes.login && (
                   <a
                     href={platformRoutes.login}
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-cream/45 bg-transparent px-6 py-3.5 font-heading text-sm font-semibold text-cream transition-all duration-200 hover:-translate-y-0.5 hover:border-gold hover:text-gold"
+                    className="inline-flex min-h-[44px] items-center font-heading text-sm font-semibold text-cream underline decoration-gold/75 decoration-2 underline-offset-4 transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
                   >
-                    Login to Platform
+                    Already enrolled? Log in
                   </a>
                 )}
               </div>
             </div>
 
-            {/* Right Platform Experience Preview Card */}
+            {/* Right Compact Dashboard Preview */}
             <div className="lg:col-span-5">
               <div className="overflow-hidden rounded-2xl border border-gold/55 bg-cream p-5 text-ink shadow-xl">
-                <div className="flex items-center justify-between border-b border-gold/35 pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gold/35 pb-3">
                   <div className="flex items-center gap-2">
-                    <BookOpen className="h-4 w-4 text-burgundy" aria-hidden="true" />
+                    <BookOpen className="h-4 w-4 shrink-0 text-burgundy" aria-hidden="true" />
                     <span className="font-heading text-xs font-bold tracking-[0.06em] text-burgundy uppercase">
                       Inside Your Dashboard
                     </span>
                   </div>
                   <span className="rounded-full bg-cream-muted px-2.5 py-0.5 font-heading text-[10px] font-bold text-burgundy">
-                    3 Modules • 21 Days
+                    3 Weeks • Live Q&amp;As
                   </span>
                 </div>
 
@@ -161,18 +138,16 @@ export function LearningPlatformSection({ onNavigate }: LearningPlatformSectionP
                   {CHALLENGE_MODULES.map((mod) => (
                     <div
                       key={mod.id}
-                      className="flex items-center justify-between rounded-xl border border-gold/40 bg-white px-3.5 py-2.5"
+                      className="flex items-center justify-between gap-2 rounded-xl border border-gold/40 bg-white px-3.5 py-2.5"
                     >
                       <div className="min-w-0">
                         <p className="font-heading text-[10px] font-bold tracking-[0.06em] text-ink-muted uppercase">
-                          {mod.dayRange}
+                          {mod.weekLabel} • {mod.dayRange}
                         </p>
-                        <p className="truncate font-heading text-xs font-bold text-burgundy">
-                          {mod.title}
-                        </p>
+                        <p className="font-heading text-xs font-bold text-burgundy">{mod.title}</p>
                       </div>
-                      <span className="ml-2 shrink-0 rounded-full bg-cream-muted px-2.5 py-1 font-heading text-[10px] font-bold text-burgundy">
-                        {mod.lessons.length} Lessons
+                      <span className="shrink-0 rounded-full bg-cream-muted px-2.5 py-1 font-heading text-[10px] font-bold text-burgundy">
+                        + Live Q&amp;A
                       </span>
                     </div>
                   ))}
@@ -180,7 +155,7 @@ export function LearningPlatformSection({ onNavigate }: LearningPlatformSectionP
 
                 <div className="mt-4 rounded-xl border border-dashed border-gold/65 bg-cream-muted/75 p-3">
                   <p className="font-heading text-[10px] font-bold tracking-[0.08em] text-burgundy uppercase">
-                    Dedicated Community Channels
+                    Weekly Community Channels
                   </p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {['Announcements', 'Challenge', 'Week 1', 'Week 2', 'Week 3'].map((ch) => (
@@ -195,106 +170,6 @@ export function LearningPlatformSection({ onNavigate }: LearningPlatformSectionP
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* SUB-SECTION 1: What You Will Learn */}
-        <div ref={learnRef} className={`reveal-up mt-20 ${learnVisible ? 'is-visible' : ''}`}>
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="font-heading text-xs font-bold tracking-[0.12em] text-burgundy uppercase">
-              Structured 21-Day Curriculum
-            </p>
-            <h3 className="mt-2 font-heading text-2xl font-bold text-burgundy sm:text-3xl">
-              What You Will Learn
-            </h3>
-            <div className="mt-3.5 flex justify-center">
-              <HeritageRule />
-            </div>
-          </div>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {CHALLENGE_MODULES.map((mod) => (
-              <article
-                key={mod.id}
-                className="flex flex-col rounded-3xl border-[1.5px] border-gold/55 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gold hover:shadow-md"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-burgundy font-heading text-base font-extrabold text-gold">
-                    {mod.number}
-                  </span>
-                  <span className="rounded-full border border-gold/55 bg-cream px-3 py-1 font-heading text-[10.5px] font-bold tracking-[0.06em] text-burgundy uppercase">
-                    {mod.dayRange}
-                  </span>
-                </div>
-
-                <h4 className="mt-4 font-heading text-lg font-bold text-burgundy">{mod.title}</h4>
-                <p className="mt-2 font-body text-xs leading-relaxed text-ink-muted sm:text-[13px]">
-                  {mod.summary}
-                </p>
-
-                <ul className="mt-5 space-y-2 border-t border-gold/30 pt-4">
-                  {mod.lessons.map((lesson) => (
-                    <li key={lesson.day} className="flex items-start gap-2">
-                      <CheckCircle2
-                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold"
-                        aria-hidden="true"
-                      />
-                      <span className="font-body text-xs leading-snug text-ink">
-                        <strong className="font-semibold text-burgundy">Day {lesson.day}:</strong>{' '}
-                        {lesson.title}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </div>
-
-        {/* Delicate Lotus Medallion divider between What You Will Learn & What You Get */}
-        <div className="my-16 text-gold">
-          <LotusMedallionDivider />
-        </div>
-
-        {/* SUB-SECTION 2: What You Get In The Platform */}
-        <div ref={getRef} className={`reveal-up ${getVisible ? 'is-visible' : ''}`}>
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="font-heading text-xs font-bold tracking-[0.12em] text-burgundy uppercase">
-              Complete Learning Experience
-            </p>
-            <h3 className="mt-2 font-heading text-2xl font-bold text-burgundy sm:text-3xl">
-              What You Get In The Platform
-            </h3>
-            <div className="mt-3.5 flex justify-center">
-              <HeritageRule />
-            </div>
-          </div>
-
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {PLATFORM_FEATURES.map((item) => {
-              const Icon = FEATURE_ICONS[item.id as keyof typeof FEATURE_ICONS] ?? BookOpen;
-              return (
-                <article
-                  key={item.id}
-                  className="flex flex-col rounded-2xl border border-gold/50 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gold hover:shadow-md"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-gold/50 bg-cream text-burgundy">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <span className="rounded-full bg-cream-muted px-3 py-1 font-heading text-[10px] font-bold tracking-[0.08em] text-burgundy uppercase">
-                      {item.tag}
-                    </span>
-                  </div>
-                  <h4 className="mt-4 font-heading text-base font-bold text-burgundy">
-                    {item.title}
-                  </h4>
-                  <p className="mt-2 font-body text-xs leading-relaxed text-ink-muted sm:text-[13px]">
-                    {item.description}
-                  </p>
-                </article>
-              );
-            })}
           </div>
         </div>
       </div>

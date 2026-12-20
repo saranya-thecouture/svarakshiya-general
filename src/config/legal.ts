@@ -82,12 +82,12 @@ export const PRICING_TIERS: PricingTier[] = [
     anchorDisplay: CHALLENGE_PRICING.strikethroughValue,
     billingNote: `Complete program value ${CHALLENGE_PRICING.strikethroughValue} • Includes 21-day curriculum + ${CHALLENGE_PRICING.bonusCount} Bonus Resources worth ${CHALLENGE_PRICING.bonusTotalValue} — Free`,
     description:
-      'A 21-day guided challenge covering kurti measurements, drafting, cutting, stitching, and finishing—one lesson a day inside the Svarakshiya Learning Platform with live Q&A after every module.',
+      'A three-week guided challenge covering kurti measurements, drafting, cutting, stitching, and finishing inside the Svarakshiya Learning Platform, with 45 days of lesson and community access.',
     features: [
-      '3 structured modules & 21 daily guided lessons with progress tracking',
+      '3 structured modules — 18 recorded lessons + 3 Live Q&A sessions on Zoom',
+      '45 days of access to recorded lessons and community channels (Week 1–3)',
       'Downloadable measurement charts, handbooks & reference resources',
-      'Private community feed, weekly channels (Week 1–3) & direct messages',
-      '10 exclusive bonus resources + 3 live mentor Q&A sessions included',
+      '10 bonus resources worth ₹14,991/- included free',
     ],
     status: 'featured',
     ctaLabel: 'Explore 21-Day Challenge',

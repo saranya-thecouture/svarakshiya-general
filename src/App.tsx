@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { ChallengePage } from './components/ChallengePage';
+import { FinalDecisionSection } from './components/FinalDecisionSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { LearningPlatformSection } from './components/LearningPlatformSection';
@@ -8,6 +9,7 @@ import { LegalPage } from './components/LegalPage';
 import { MasterclassSection } from './components/MasterclassSection';
 import { Navbar } from './components/Navbar';
 import { PortalModal, type PortalModalIntent } from './components/PortalModal';
+import { ProgramComparisonSection } from './components/ProgramComparisonSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { COMPLIANCE_ROUTES, type ComplianceRoute } from './config/legal';
 import { CHALLENGE_ROUTE } from './config/platform';
@@ -45,9 +47,24 @@ export function App() {
   useEffect(() => {
     const onPopState = () => {
       setCurrentPath(normalizePath(window.location.pathname));
+      const hashId = window.location.hash.replace(/^#/, '');
+      if (hashId) {
+        window.setTimeout(() => {
+          document.getElementById(hashId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 80);
+      }
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    const hashId = window.location.hash.replace(/^#/, '');
+    if (!hashId) return;
+    const timer = window.setTimeout(() => {
+      document.getElementById(hashId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 120);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const handleNavigate = useCallback((path: string, sectionId?: string) => {
@@ -94,10 +111,12 @@ export function App() {
       ) : (
         <main className="flex-1">
           <HeroSection onNavigate={handleNavigate} />
+          <ProgramComparisonSection onNavigate={handleNavigate} />
+          <AboutSection onNavigate={handleNavigate} />
           <LearningPlatformSection onNavigate={handleNavigate} />
           <MasterclassSection />
-          <AboutSection />
           <TestimonialsSection />
+          <FinalDecisionSection onNavigate={handleNavigate} />
         </main>
       )}
 

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { LogIn, Menu, UserPlus, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { LogIn, Menu, X } from 'lucide-react';
 import { BRAND, CHALLENGE_ROUTE, platformRoutes } from '../config/platform';
 
 interface NavbarProps {
@@ -8,17 +8,16 @@ interface NavbarProps {
   currentPath: string;
 }
 
-const SECTION_ITEMS = [
-  { id: 'platform', label: 'Platform' },
-  { id: 'masterclass', label: 'Masterclass' },
-  { id: 'about', label: 'About' },
-  { id: 'testimonials', label: 'Testimonials' },
+const HOME_SCROLL_ITEMS = [
+  { id: 'masterclass', label: '3-Hour Masterclass' },
+  { id: 'about', label: 'Meet Saranya' },
 ] as const;
 
 export function Navbar({ onNavigate, onOpenPortalModal, currentPath }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
+  const toggleBtnRef = useRef<HTMLButtonElement>(null);
 
   const isHome = currentPath === '/';
   const isChallengePage = currentPath === CHALLENGE_ROUTE;
@@ -34,7 +33,7 @@ export function Navbar({ onNavigate, onOpenPortalModal, currentPath }: NavbarPro
 
       const probeY = window.scrollY + 180;
       let current = '';
-      for (const item of SECTION_ITEMS) {
+      for (const item of HOME_SCROLL_ITEMS) {
         const el = document.getElementById(item.id);
         if (el && el.offsetTop <= probeY) {
           current = item.id;
@@ -48,7 +47,20 @@ export function Navbar({ onNavigate, onOpenPortalModal, currentPath }: NavbarPro
     return () => window.removeEventListener('scroll', onScroll);
   }, [isHome]);
 
-  const handleSectionClick = (sectionId: string) => {
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false);
+        toggleBtnRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
+
+  const handleHomeAnchorClick = (event: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+    event.preventDefault();
     setMobileOpen(false);
     onNavigate('/', sectionId);
   };
@@ -59,59 +71,32 @@ export function Navbar({ onNavigate, onOpenPortalModal, currentPath }: NavbarPro
     onNavigate(CHALLENGE_ROUTE);
   };
 
-  const renderAuthActions = (isMobile = false) => {
-    const wrapperClass = isMobile
-      ? 'flex flex-col gap-2.5 pt-3 border-t border-gold/30'
-      : 'flex items-center gap-2';
-    const baseBtn =
-      'inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer whitespace-nowrap font-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy';
+  const renderStudentLogin = (isMobile = false) => {
+    const classes = isMobile
+      ? 'inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-burgundy px-4 py-2.5 font-heading text-sm font-semibold text-cream transition-colors hover:bg-burgundy-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy'
+      : 'inline-flex min-h-[40px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-burgundy bg-transparent px-4 py-2 font-heading text-[12.5px] font-semibold text-burgundy transition-colors hover:bg-burgundy hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy';
+
+    if (platformRoutes.login) {
+      return (
+        <a href={platformRoutes.login} className={classes}>
+          <LogIn className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          Student login
+        </a>
+      );
+    }
 
     return (
-      <div className={wrapperClass}>
-        {platformRoutes.login ? (
-          <a
-            href={platformRoutes.login}
-            className={`${baseBtn} border border-burgundy text-burgundy hover:-translate-y-px hover:bg-cream-muted`}
-          >
-            <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
-            Login
-          </a>
-        ) : (
-          <button
-            type="button"
-            onClick={() => {
-              setMobileOpen(false);
-              onOpenPortalModal('login');
-            }}
-            className={`${baseBtn} border border-burgundy text-burgundy hover:-translate-y-px hover:bg-cream-muted`}
-          >
-            <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
-            Login
-          </button>
-        )}
-
-        {platformRoutes.signup ? (
-          <a
-            href={platformRoutes.signup}
-            className={`${baseBtn} bg-burgundy text-cream shadow-sm hover:-translate-y-px hover:bg-burgundy-hover`}
-          >
-            <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
-            Sign Up
-          </a>
-        ) : (
-          <button
-            type="button"
-            onClick={() => {
-              setMobileOpen(false);
-              onOpenPortalModal('signup');
-            }}
-            className={`${baseBtn} bg-burgundy text-cream shadow-sm hover:-translate-y-px hover:bg-burgundy-hover`}
-          >
-            <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
-            Sign Up
-          </button>
-        )}
-      </div>
+      <button
+        type="button"
+        onClick={() => {
+          setMobileOpen(false);
+          onOpenPortalModal('login');
+        }}
+        className={`${classes} cursor-pointer`}
+      >
+        <LogIn className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        Student login
+      </button>
     );
   };
 
@@ -124,14 +109,18 @@ export function Navbar({ onNavigate, onOpenPortalModal, currentPath }: NavbarPro
             : 'border-gold/30 bg-cream/95'
         }`}
       >
-        <div className="mx-auto flex h-[78px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-6 lg:px-8">
-          <button
-            type="button"
-            onClick={() => onNavigate('/')}
-            className="group flex shrink-0 cursor-pointer items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy sm:gap-3"
+        <div className="mx-auto flex h-[78px] max-w-7xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-6 lg:px-8">
+          <a
+            href="/"
+            onClick={(event) => {
+              event.preventDefault();
+              setMobileOpen(false);
+              onNavigate('/');
+            }}
+            className="group flex min-w-0 flex-1 items-center gap-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy sm:gap-3 lg:flex-none lg:shrink-0"
             aria-label={`${BRAND.name} home`}
           >
-            <div className="h-[52px] w-[78px] shrink-0 overflow-hidden rounded-xl border border-gold/55 bg-burgundy shadow-xs transition-transform duration-200 group-hover:scale-[1.03] sm:h-[56px] sm:w-[84px]">
+            <div className="h-[48px] w-[72px] shrink-0 overflow-hidden rounded-xl border border-gold/55 bg-burgundy shadow-xs transition-transform duration-200 group-hover:scale-[1.03] sm:h-[56px] sm:w-[84px]">
               <img
                 src="/images/full_logo.webp"
                 alt={BRAND.shortName}
@@ -141,94 +130,104 @@ export function Navbar({ onNavigate, onOpenPortalModal, currentPath }: NavbarPro
                 className="h-full w-full object-cover object-center"
               />
             </div>
-            <span className="font-heading text-[10.5px] leading-tight font-bold tracking-[0.08em] text-burgundy uppercase sm:whitespace-nowrap sm:text-[15px]">
+            <span className="min-w-0 font-heading text-[10px] leading-tight font-bold tracking-[0.06em] text-burgundy uppercase sm:whitespace-nowrap sm:text-[15px] sm:tracking-[0.08em]">
               {BRAND.subtitle}
             </span>
-          </button>
+          </a>
 
-          {/* Desktop nav */}
-          <div className="hidden items-center gap-4 xl:flex">
-            <nav className="flex items-center gap-3 xl:gap-4" aria-label="Main navigation">
-              <a
-                href={CHALLENGE_ROUTE}
-                onClick={handleChallengeClick}
-                className={`relative inline-flex items-center whitespace-nowrap rounded-full border px-3 py-1.5 font-heading text-[12px] font-bold transition-all duration-200 ${
-                  isChallengePage
-                    ? 'border-gold bg-burgundy text-gold shadow-xs'
-                    : 'border-gold/65 bg-cream-muted/80 text-burgundy hover:border-burgundy hover:bg-burgundy hover:text-gold'
-                }`}
-              >
-                21 Day Kurti Mastery Challenge
-              </a>
+          {/* Simplified Desktop Navigation: 21-Day Challenge, 3-Hour Masterclass, Meet Saranya, Student login */}
+          <nav className="hidden items-center gap-3 lg:flex xl:gap-6" aria-label="Main navigation">
+            <a
+              href={CHALLENGE_ROUTE}
+              onClick={handleChallengeClick}
+              aria-current={isChallengePage ? 'page' : undefined}
+              className={`relative inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full border px-3 py-2 font-heading text-[12px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy xl:px-3.5 xl:text-[12.5px] ${
+                isChallengePage
+                  ? 'border-gold bg-burgundy text-cream'
+                  : 'border-gold/75 bg-cream-muted/80 text-burgundy hover:border-burgundy hover:bg-burgundy hover:text-cream'
+              }`}
+            >
+              21-Day Challenge
+            </a>
 
-              {SECTION_ITEMS.map((item) => {
-                const isActive = isHome && activeSection === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => handleSectionClick(item.id)}
-                    className={`relative cursor-pointer whitespace-nowrap py-1 font-heading text-[12.5px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy xl:text-[13px] ${
-                      isActive ? 'text-burgundy' : 'text-ink hover:text-burgundy'
-                    }`}
-                  >
-                    {item.label}
-                    <span
-                      aria-hidden="true"
-                      className={`absolute right-0 -bottom-0.5 left-0 h-[2px] rounded-full bg-gold transition-transform duration-200 ${
-                        isActive ? 'scale-x-100' : 'scale-x-0'
-                      }`}
-                    />
-                  </button>
-                );
-              })}
-            </nav>
-            {renderAuthActions(false)}
-          </div>
-
-          {/* Mobile / Tablet menu toggle */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-gold/50 bg-white text-burgundy transition-colors hover:border-burgundy xl:hidden"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
-
-        {/* Mobile / Tablet menu panel */}
-        {mobileOpen && (
-          <div className="stage-fade border-t border-gold/30 bg-cream px-5 py-4 shadow-md xl:hidden">
-            <nav className="flex flex-col gap-3 pb-3" aria-label="Mobile navigation">
-              <a
-                href={CHALLENGE_ROUTE}
-                onClick={handleChallengeClick}
-                className={`rounded-xl border px-3.5 py-2.5 font-heading text-sm font-bold ${
-                  isChallengePage
-                    ? 'border-gold bg-burgundy text-gold'
-                    : 'border-gold/65 bg-cream-muted text-burgundy'
-                }`}
-              >
-                21 Day Kurti Mastery Challenge
-              </a>
-              {SECTION_ITEMS.map((item) => (
-                <button
+            {HOME_SCROLL_ITEMS.map((item) => {
+              const isActive = isHome && activeSection === item.id;
+              return (
+                <a
                   key={item.id}
-                  type="button"
-                  onClick={() => handleSectionClick(item.id)}
-                  className={`cursor-pointer py-1 text-left font-heading text-sm font-semibold ${
-                    isHome && activeSection === item.id
-                      ? 'text-burgundy'
-                      : 'text-ink hover:text-burgundy'
+                  href={`/#${item.id}`}
+                  onClick={(event) => handleHomeAnchorClick(event, item.id)}
+                  className={`relative inline-flex min-h-[40px] items-center whitespace-nowrap py-1 font-heading text-[12.5px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy xl:text-[13px] ${
+                    isActive ? 'text-burgundy' : 'text-ink hover:text-burgundy'
                   }`}
                 >
                   {item.label}
-                </button>
-              ))}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute right-0 -bottom-0.5 left-0 h-[2px] rounded-full bg-gold transition-transform duration-200 ${
+                      isActive ? 'scale-x-100' : 'scale-x-0'
+                    }`}
+                  />
+                </a>
+              );
+            })}
+
+            {renderStudentLogin(false)}
+          </nav>
+
+          {/* Mobile / Tablet menu toggle */}
+          <button
+            ref={toggleBtnRef}
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-gold/50 bg-white text-burgundy transition-colors hover:border-burgundy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy lg:hidden"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-panel"
+          >
+            {mobileOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
+
+        {/* Compact Mobile / Tablet Navigation: two programs first */}
+        {mobileOpen && (
+          <div
+            id="mobile-nav-panel"
+            className="stage-fade border-t border-gold/30 bg-cream px-5 py-4 shadow-md lg:hidden"
+          >
+            <nav className="flex flex-col gap-2 pb-3" aria-label="Mobile navigation">
+              <a
+                href={CHALLENGE_ROUTE}
+                onClick={handleChallengeClick}
+                aria-current={isChallengePage ? 'page' : undefined}
+                className={`inline-flex min-h-[44px] items-center rounded-xl border px-3.5 py-2.5 font-heading text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy ${
+                  isChallengePage
+                    ? 'border-gold bg-burgundy text-cream'
+                    : 'border-gold/70 bg-cream-muted text-burgundy'
+                }`}
+              >
+                21-Day Challenge
+              </a>
+              <a
+                href="/#masterclass"
+                onClick={(event) => handleHomeAnchorClick(event, 'masterclass')}
+                className="inline-flex min-h-[44px] items-center rounded-xl border border-gold/40 bg-white px-3.5 py-2.5 font-heading text-sm font-semibold text-burgundy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
+              >
+                3-Hour Masterclass
+              </a>
+              <a
+                href="/#about"
+                onClick={(event) => handleHomeAnchorClick(event, 'about')}
+                className="inline-flex min-h-[44px] items-center px-3.5 py-2 font-heading text-sm font-semibold text-ink hover:text-burgundy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
+              >
+                Meet Saranya
+              </a>
             </nav>
-            {renderAuthActions(true)}
+            <div className="border-t border-gold/30 pt-3">{renderStudentLogin(true)}</div>
           </div>
         )}
       </div>

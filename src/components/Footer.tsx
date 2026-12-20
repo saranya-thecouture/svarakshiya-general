@@ -103,51 +103,63 @@ export function Footer({ onNavigate }: FooterProps) {
                 </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/', 'platform')}
-                  className="cursor-pointer transition-colors hover:text-gold"
+                <a
+                  href="/#platform"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onNavigate('/', 'platform');
+                  }}
+                  className="transition-colors hover:text-gold"
                 >
                   Svarakshiya Learning Platform
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/', 'masterclass')}
-                  className="cursor-pointer transition-colors hover:text-gold"
+                <a
+                  href="/#masterclass"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onNavigate('/', 'masterclass');
+                  }}
+                  className="transition-colors hover:text-gold"
                 >
                   3-Hour Masterclass
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/', 'about')}
-                  className="cursor-pointer transition-colors hover:text-gold"
+                <a
+                  href="/#about"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onNavigate('/', 'about');
+                  }}
+                  className="transition-colors hover:text-gold"
                 >
-                  Meet Your Mentor
-                </button>
+                  Meet Saranya
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/', 'testimonials')}
-                  className="cursor-pointer transition-colors hover:text-gold"
+                <a
+                  href="/#testimonials"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onNavigate('/', 'testimonials');
+                  }}
+                  className="transition-colors hover:text-gold"
                 >
-                  Student Testimonials
-                </button>
+                  Learner Feedback
+                </a>
               </li>
               {platformRoutes.login && (
                 <li>
                   <a href={platformRoutes.login} className="transition-colors hover:text-gold">
-                    Student Portal Login
+                    Student login
                   </a>
                 </li>
               )}
               <li>
                 <a href={MASTERCLASS_URL} className="transition-colors hover:text-gold">
-                  Register for Masterclass
+                  View upcoming Masterclass sessions
                 </a>
               </li>
             </ul>
