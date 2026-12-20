@@ -289,7 +289,8 @@ export const CHALLENGE_FAQS: ChallengeFaqItem[] = [
   {
     id: 'language',
     question: 'What language is the Challenge taught in?',
-    answer: 'This course is taught in Tanglish/English, and captions are available in English.',
+    answer:
+      'This course is taught in Tanglish/English, and captions are available in Tanglish/English.',
   },
   {
     id: 'live-qa',
