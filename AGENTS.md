@@ -24,12 +24,12 @@ Before making any UI, copy, or styling change, read:
 Non-negotiable rules for this website:
 
 1. **Official Brand Name:** Always use **`Svarakshiya Institute of Fashion Technology`** consistently across HTML titles/meta, navigation, hero copy, legal pages, modals, and footer (do not use `Fashion Academy`).
-2. **Social Proof & Mentor:** `Saranya Rambhilash` (`@saranya_thecouture` / `Saranya_thecouture`), `10+ Years of Experience`, `100K+ Community`, `info@svarakshiya.com`.
+2. **Social Proof & Mentor:** `Saranya Rambhilash` (`@saranya_thecouture` / `Saranya_thecouture`), `10+ Years of Experience`, `140K+ Community`, `info@svarakshiya.com`.
 3. **Typography & Symbol Safety:** Pair `Poppins` (headings/numerals) + `Montserrat` (body/watermark). Every element containing `₹`, `✦`, `✔`, or `★` **must** use **`Noto Sans`** (`font-noto`).
-4. **Public Pricing Privacy:** **Never** expose _21-Day Kurti Mastery Challenge_ or _Learning Platform_ pricing anywhere on this public website (`src/`, `public/`, `index.html`, or built `dist/`). Those fees must only be visible inside the signed-in Student Learning Platform.
-5. **Evergreen Masterclass Copy:** Do not hardcode workshop batch dates or countdown timers in the Hero or Flagship Spotlight cards; link directly to `https://svarakshiya.com/3hours-kurtipatternmakingmastery`.
-6. **Single-Constant Platform URL:** Keep `PLATFORM_URL` centralized in `src/config/platform.ts` (driven by `VITE_PLATFORM_URL`, defaulting to `null` for **Launching Soon** mode).
-7. **Full-Page Compliance Views:** Keep `/pricing`, `/privacy-policy`, `/terms`, `/cancellation-refund-policy`, `/contact-us`, and `/about-us` as full-page views with a `← Back to Home` button (not overlay modals) for Razorpay KYC and international payment compliance. Manage legal placeholders centrally in `src/config/legal.ts`.
+4. **Public Pricing Rule (21-Day Kurti Mastery Challenge):** Display the actual public price as **`₹7,999/-`** and strikethrough value as **`₹22,990/-`** (`₹7,999/-` curriculum + `₹14,991/-` bonus bundle). **Never** expose private live-webinar attendee discount pricing (`₹1,999/-`) anywhere on this public website.
+5. **Evergreen Masterclass Copy:** Do not hardcode workshop batch dates or countdown timers in the Masterclass section; link directly to `https://svarakshiya.com/3hours-kurtipatternmakingmastery`.
+6. **Single-Constant Platform URL:** Keep `PLATFORM_URL` centralized in `src/config/platform.ts` (currently defaulting to live `https://svarakshiya-web-preview.vercel.app`, overridable via `VITE_PLATFORM_URL`).
+7. **Full-Page Routes:** Keep `/21-day-kurti-mastery-challenge`, `/pricing`, `/privacy-policy`, `/terms`, `/cancellation-refund-policy`, `/contact-us`, and `/about-us` as full-page views with a `← Back to Home` button and explicit per-route rewrites in `vercel.json` (protecting `/3hours-kurtipatternmakingmastery`). Manage legal placeholders centrally in `src/config/legal.ts`.
 8. **Conditional GA4:** Only load `gtag.js` via `src/lib/analytics.ts` when `VITE_GA_MEASUREMENT_ID` is configured.
 9. **No Secret Leaks:** Never commit `.env` files, keys, or credentials. Only public `VITE_*` placeholders belong in `.env.example`.
 

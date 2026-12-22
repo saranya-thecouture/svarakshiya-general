@@ -1,5 +1,5 @@
 import { Instagram, Mail, Youtube } from 'lucide-react';
-import { BRAND, MASTERCLASS_URL } from '../config/platform';
+import { BRAND, CHALLENGE_ROUTE, MASTERCLASS_URL, platformRoutes } from '../config/platform';
 
 interface FooterProps {
   onNavigate: (path: string, sectionId?: string) => void;
@@ -18,7 +18,7 @@ export function Footer({ onNavigate }: FooterProps) {
   ];
 
   return (
-    <footer className="border-t border-gold/30 bg-burgundy-deep text-white">
+    <footer className="bg-burgundy text-cream">
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand Summary */}
@@ -26,24 +26,26 @@ export function Footer({ onNavigate }: FooterProps) {
             <button
               type="button"
               onClick={() => onNavigate('/')}
-              className="flex cursor-pointer items-center gap-2.5 text-left"
+              className="group flex cursor-pointer flex-col items-start text-left"
+              aria-label={`${BRAND.name} home`}
             >
-              <img
-                src="/favicon-32x32.png"
-                alt=""
-                width={32}
-                height={32}
-                className="h-8 w-8 rounded-lg border border-gold/40 bg-white object-contain p-0.5"
-              />
-              <div>
-                <div className="font-heading text-base font-bold text-white">{BRAND.shortName}</div>
-                <div className="text-[9px] font-semibold tracking-[0.12em] text-gold uppercase">
-                  {BRAND.subtitle}
-                </div>
+              <div className="h-[104px] w-[158px] overflow-hidden rounded-xl border border-gold/35 bg-burgundy shadow-xs transition-transform duration-200 group-hover:scale-[1.02]">
+                <img
+                  src="/images/full_logo.webp"
+                  alt={BRAND.shortName}
+                  width={480}
+                  height={316}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+              <div className="mt-2 pl-0.5 font-heading text-[15px] font-semibold tracking-[0.08em] text-gold uppercase">
+                {BRAND.subtitle}
               </div>
             </button>
 
-            <p className="mt-4 max-w-sm font-body text-xs leading-relaxed text-blush-bg/90">
+            <p className="mt-4 max-w-sm font-body text-xs leading-relaxed text-cream/85">
               {BRAND.mission}
             </p>
 
@@ -61,22 +63,22 @@ export function Footer({ onNavigate }: FooterProps) {
               <a
                 href={BRAND.instagramUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold/40 bg-plum text-white transition-colors hover:border-gold hover:text-gold"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold/45 bg-burgundy-hover text-cream transition-colors hover:border-gold hover:text-gold"
               >
                 <Instagram className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
                 href={BRAND.youtubeUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="YouTube"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold/40 bg-plum text-white transition-colors hover:border-gold hover:text-gold"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold/45 bg-burgundy-hover text-cream transition-colors hover:border-gold hover:text-gold"
               >
                 <Youtube className="h-4 w-4" aria-hidden="true" />
               </a>
-              <span className="ml-2 font-body text-xs font-semibold text-blush-bg/90">
+              <span className="ml-2 font-body text-xs font-semibold text-cream/90">
                 {BRAND.community}
               </span>
             </div>
@@ -87,37 +89,77 @@ export function Footer({ onNavigate }: FooterProps) {
             <h3 className="font-heading text-xs font-bold tracking-[0.1em] text-gold uppercase">
               Explore
             </h3>
-            <ul className="mt-4 space-y-2.5 font-body text-xs text-blush-bg/90">
+            <ul className="mt-4 space-y-2.5 font-body text-xs text-cream/85">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/', 'about')}
-                  className="cursor-pointer transition-colors hover:text-gold"
+                <a
+                  href={CHALLENGE_ROUTE}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onNavigate(CHALLENGE_ROUTE);
+                  }}
+                  className="font-semibold text-gold transition-opacity hover:opacity-85"
                 >
-                  Meet Your Mentor
-                </button>
+                  21 Day Kurti Mastery Challenge
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/', 'programs')}
-                  className="cursor-pointer transition-colors hover:text-gold"
+                <a
+                  href="/#platform"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onNavigate('/', 'platform');
+                  }}
+                  className="transition-colors hover:text-gold"
                 >
-                  Masterclass &amp; Platform
-                </button>
+                  Svarakshiya Learning Platform
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/', 'testimonials')}
-                  className="cursor-pointer transition-colors hover:text-gold"
+                <a
+                  href="/#masterclass"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onNavigate('/', 'masterclass');
+                  }}
+                  className="transition-colors hover:text-gold"
                 >
-                  Student Testimonials
-                </button>
+                  3-Hour Masterclass
+                </a>
               </li>
+              <li>
+                <a
+                  href="/#about"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onNavigate('/', 'about');
+                  }}
+                  className="transition-colors hover:text-gold"
+                >
+                  Meet Saranya
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#testimonials"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onNavigate('/', 'testimonials');
+                  }}
+                  className="transition-colors hover:text-gold"
+                >
+                  Learner Feedback
+                </a>
+              </li>
+              {platformRoutes.login && (
+                <li>
+                  <a href={platformRoutes.login} className="transition-colors hover:text-gold">
+                    Student login
+                  </a>
+                </li>
+              )}
               <li>
                 <a href={MASTERCLASS_URL} className="transition-colors hover:text-gold">
-                  3-Hour Masterclass
+                  View upcoming Masterclass sessions
                 </a>
               </li>
             </ul>
@@ -128,7 +170,7 @@ export function Footer({ onNavigate }: FooterProps) {
             <h3 className="font-heading text-xs font-bold tracking-[0.1em] text-gold uppercase">
               Policies &amp; Support
             </h3>
-            <ul className="mt-4 grid grid-cols-1 gap-2.5 font-body text-xs text-blush-bg/90 sm:grid-cols-2 md:grid-cols-1">
+            <ul className="mt-4 grid grid-cols-1 gap-2.5 font-body text-xs text-cream/85 sm:grid-cols-2 md:grid-cols-1">
               {complianceLinks.map((link) => (
                 <li key={link.path}>
                   <a
@@ -147,7 +189,7 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/15 pt-6 font-body text-[11px] text-blush-bg/80 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-gold/25 pt-6 font-body text-[11px] text-cream/80 sm:flex-row">
           <p>
             © {year} {BRAND.name}. All rights reserved.
           </p>

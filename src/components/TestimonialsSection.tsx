@@ -1,78 +1,86 @@
 import { MapPin } from 'lucide-react';
-import { BRAND } from '../config/platform';
 import { TESTIMONIALS } from '../data/testimonials';
+import { useReveal } from '../hooks/useReveal';
+import { HeritageRule } from './AtelierSvgArt';
+import { PeacockFlourishMotif } from './HeritageMotifs';
 
 export function TestimonialsSection() {
-  const visibleTestimonials = TESTIMONIALS.filter((t) => t.featured && t.quote.trim().length > 0);
+  // Mohana Devi's armhole feedback is featured beside #masterclass; avoid repeating it here.
+  const reviews = TESTIMONIALS.filter(
+    (t) => t.featured && t.quote.trim().length > 0 && t.id !== 'mohana-devi',
+  );
+  const { ref, isVisible } = useReveal<HTMLDivElement>();
 
   return (
     <section
       id="testimonials"
-      className="scroll-mt-16 bg-forest py-16 text-white sm:py-22"
+      className="heritage-cream-bg scroll-mt-24 text-ink"
       aria-labelledby="testimonials-heading"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="max-w-2xl">
-            <p className="font-heading text-xs font-bold tracking-[0.12em] text-gold uppercase">
-              Student Success Stories
-            </p>
-            <h2
-              id="testimonials-heading"
-              className="mt-2.5 font-heading text-3xl font-bold text-white sm:text-[2.15rem]"
-            >
-              Loved by Learners Across India
-            </h2>
-            <div className="mt-4">
-              <span className="split-bar-dark" aria-hidden="true" />
-            </div>
-            <p className="mt-4 font-body text-sm leading-relaxed text-mint/95 sm:text-[15px]">
-              Hear directly from participants who attended {BRAND.mentorName}&rsquo;s garment
-              construction and kurti pattern-making workshops.
-            </p>
+        <div className="stitch-divider" aria-hidden="true" />
+      </div>
+
+      <div
+        ref={ref}
+        className={`reveal-up mx-auto max-w-6xl px-5 py-14 sm:px-6 sm:py-18 lg:px-8 ${
+          isVisible ? 'is-visible' : ''
+        }`}
+      >
+        <div className="mx-auto max-w-2xl text-center">
+          <PeacockFlourishMotif className="mx-auto mb-2.5 h-10 w-auto text-gold" />
+          <p className="font-heading text-xs font-bold tracking-[0.12em] text-burgundy uppercase">
+            Learner Feedback
+          </p>
+          <h2
+            id="testimonials-heading"
+            className="mt-2 font-heading text-3xl font-bold text-burgundy sm:text-[2.1rem]"
+          >
+            From 3-Hour Masterclass Attendees
+          </h2>
+          <div className="mt-3.5 flex justify-center">
+            <HeritageRule />
           </div>
-          <span className="font-body text-xs font-bold text-gold">{BRAND.mentorHandle}</span>
+          <p className="mt-3 font-body text-sm leading-relaxed text-ink-muted">
+            Verbatim feedback shared by participants who attended the 3-Hour Kurti Pattern Making
+            Masterclass.
+          </p>
         </div>
 
-        {/* Rulebook Section 4.8 Testimonial Cards: #FFFFFF fill + #FCD34D 1.5px border */}
-        <div className="mt-11 grid gap-6 md:grid-cols-2">
-          {visibleTestimonials.map((item) => {
-            const stars = '★'.repeat(Math.max(1, Math.min(5, item.rating)));
-            return (
-              <figure
-                key={item.id}
-                className="flex flex-col justify-between rounded-2xl border-[1.5px] border-gold bg-white p-6 shadow-lg sm:p-7"
-              >
-                <blockquote className="font-heading text-[15px] leading-relaxed font-semibold text-slate-quote sm:text-base">
-                  “{item.quote}”
-                </blockquote>
-
-                <figcaption className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-stone-border pt-4">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className="font-heading text-sm font-bold text-burgundy">
-                      {item.name}
-                    </span>
-                    {item.role && (
-                      <span className="font-body text-xs font-medium text-slate-muted">
-                        • {item.role}
-                      </span>
-                    )}
-                    <span className="inline-flex items-center gap-1 font-body text-xs font-medium text-slate-muted">
-                      <MapPin className="h-3.5 w-3.5 text-burgundy/80" aria-hidden="true" />
-                      {item.location}
-                    </span>
-                  </div>
-
+        {/* Static grid — no auto-advancement so visitors read at their own pace */}
+        <div className="mt-9 grid gap-5 md:grid-cols-3">
+          {reviews.map((item) => (
+            <figure
+              key={item.id}
+              className="flex h-full flex-col justify-between rounded-2xl border border-gold/60 bg-white p-6 shadow-xs"
+            >
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="rounded-full border border-gold/45 bg-cream px-2.5 py-0.5 font-heading text-[10px] font-bold tracking-[0.06em] text-burgundy uppercase">
+                    3-Hour Masterclass
+                  </span>
                   <span
-                    className="font-noto text-sm tracking-[0.08em] text-amber"
+                    className="font-noto text-sm tracking-[0.06em] text-gold"
                     aria-label={`${item.rating} out of 5 stars`}
                   >
-                    {stars}
+                    {'★'.repeat(item.rating)}
                   </span>
-                </figcaption>
-              </figure>
-            );
-          })}
+                </div>
+
+                <blockquote className="mt-4 font-body text-[14.5px] leading-relaxed font-medium text-ink">
+                  “{item.quote}”
+                </blockquote>
+              </div>
+
+              <figcaption className="mt-5 border-t border-gold/30 pt-3.5">
+                <p className="font-heading text-sm font-bold text-burgundy">{item.name}</p>
+                <p className="mt-0.5 inline-flex items-center gap-1 font-body text-xs text-ink-muted">
+                  <MapPin className="h-3.5 w-3.5 shrink-0 text-gold" aria-hidden="true" />
+                  {item.location}
+                </p>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>

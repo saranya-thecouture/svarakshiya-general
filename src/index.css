@@ -1,31 +1,25 @@
 @import 'tailwindcss';
 
+/*
+ * Restrained 4-Color Heritage Couture Palette
+ * Derived directly from the brand logo (brand-assets/logo.png; #4D112A Royal Burgundy + #DEA144 Antique Gold)
+ * and inspired by the calm 60-30-10 discipline of canvasofheritage.com.
+ */
 @theme {
-  --color-cream: #faf7f2;
-  --color-cream-email: #faf5f0;
-  --color-forest: #02220e;
-  --color-burgundy: #701a35;
-  --color-burgundy-deep: #4e122b;
-  --color-burgundy-hover: #3c031d;
-  --color-plum: #5c152b;
-  --color-crimson: #800d34;
+  /* 1. Warm Silk Cream — primary continuous canvas (~65%) */
+  --color-cream: #faf5ee;
+  --color-cream-muted: #f2e9dc;
 
-  --color-mentor-card: #faf8f5;
-  --color-blush-bg: #ffe4e6;
-  --color-teal-ring: #004748;
-  --color-blush-border: #fecdd3;
-  --color-stone-border: #e7e5e4;
-  --color-gold: #fcd34d;
+  /* 2. Royal Burgundy — dramatic Hero, Footer & brand anchor (~22%) */
+  --color-burgundy: #4d112a;
+  --color-burgundy-hover: #390c1e;
 
-  --color-charcoal: #1c1917;
-  --color-body: #292524;
-  --color-slate-quote: #111827;
-  --color-stone-muted: #78716c;
-  --color-slate-muted: #4b5563;
-  --color-berry: #831843;
-  --color-mint: #d1fae5;
-  --color-rose: #e11d48;
-  --color-amber: #f59e0b;
+  /* 3. Antique Couture Gold — unified borders, CTAs & accents (~8%) */
+  --color-gold: #dea144;
+
+  /* 4. Deep Espresso Ink — high-contrast body text & text on gold (~5%) */
+  --color-ink: #1e1518;
+  --color-ink-muted: #5e504b;
 
   --font-heading: 'Poppins', 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Montserrat', 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
@@ -37,7 +31,7 @@
     scroll-behavior: smooth;
     font-family: var(--font-body);
     background-color: var(--color-cream);
-    color: var(--color-body);
+    color: var(--color-ink);
   }
 
   body {
@@ -62,62 +56,167 @@
   font-family: var(--font-body);
 }
 
-/* Mandatory UTF-8 safe font for ₹, ✦, ✔, and ★ per DESIGN_RULEBOOK.md */
+/* Mandatory UTF-8 safe font for ₹, ✦, ✔, and ★ */
 .font-noto {
   font-family: var(--font-noto);
 }
 
-/* Dual-tone split accent bars per DESIGN_RULEBOOK.md Section 2.4 */
-.split-bar-light {
+/* Unified Antique Gold hairline rule with centered diamond flourish */
+.heritage-rule {
   display: inline-flex;
-  height: 4px;
+  align-items: center;
+  gap: 8px;
   width: 112px;
-  border-radius: 9999px;
-  overflow: hidden;
 }
 
-.split-bar-light::before {
+.heritage-rule::before,
+.heritage-rule::after {
   content: '';
   flex: 1;
-  background-color: #e11d48;
+  height: 1.5px;
+  background-color: #dea144;
 }
 
-.split-bar-light::after {
-  content: '';
-  flex: 1;
-  background-color: #f59e0b;
+.heritage-rule-diamond {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background-color: #dea144;
+  flex-shrink: 0;
 }
 
-.split-bar-dark {
-  display: inline-flex;
-  height: 4px;
-  width: 112px;
-  border-radius: 9999px;
-  overflow: hidden;
-}
-
-.split-bar-dark::before {
-  content: '';
-  flex: 1;
-  background-color: #fcd34d;
-}
-
-.split-bar-dark::after {
-  content: '';
-  flex: 1;
-  background-color: #e11d48;
-}
-
-/* Subtle tailoring pattern-drafting dot grid on warm cream light canvas */
-.drafting-grid-bg {
-  background-color: #faf7f2;
-  background-image: radial-gradient(rgba(112, 26, 53, 0.1) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-.pattern-drafting-overlay {
+/* Dramatic Royal Burgundy Hero canvas with subtle radial depth & woven diagonal sheen */
+.heritage-hero-bg {
+  background-color: #4d112a;
   background-image:
-    linear-gradient(to right, rgba(112, 26, 53, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(112, 26, 53, 0.045) 1px, transparent 1px);
-  background-size: 48px 48px;
+    radial-gradient(ellipse 65% 70% at 76% 42%, rgba(222, 161, 68, 0.14), transparent 65%),
+    radial-gradient(ellipse 55% 60% at 15% 85%, rgba(57, 12, 30, 0.72), transparent 65%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(222, 161, 68, 0.03) 0px,
+      rgba(222, 161, 68, 0.03) 1px,
+      transparent 1px,
+      transparent 18px
+    );
+}
+
+/* Continuous Warm Silk Cream canvas with delicate woven linen texture */
+.heritage-cream-bg {
+  background-color: #faf5ee;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(77, 17, 42, 0.015) 0px,
+      rgba(77, 17, 42, 0.015) 1px,
+      transparent 1px,
+      transparent 10px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(77, 17, 42, 0.012) 0px,
+      rgba(77, 17, 42, 0.012) 1px,
+      transparent 1px,
+      transparent 10px
+    );
+}
+
+/* Soft antique gold ambient halo behind circular mentor portrait */
+.mentor-halo {
+  box-shadow:
+    0 0 0 1px rgba(222, 161, 68, 0.28),
+    0 0 38px rgba(222, 161, 68, 0.18),
+    0 18px 40px rgba(77, 17, 42, 0.14);
+}
+
+/* Subtle antique gold dashed stitching hairline */
+.stitch-divider {
+  height: 1px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(222, 161, 68, 0.55) 0px,
+    rgba(222, 161, 68, 0.55) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+/* Scroll-triggered reveal animations (respects prefers-reduced-motion) */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.965) translateY(14px);
+  transition:
+    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-scale.is-visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* Subtle stage fade when switching tabs or spotlight testimonial */
+@keyframes stageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stage-fade {
+  animation: stageFadeIn 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Slow ambient pulse dot for Launching Soon pill */
+@keyframes softPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+.pulse-dot {
+  animation: softPulse 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-up,
+  .reveal-scale,
+  .stage-fade {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .pulse-dot {
+    animation: none !important;
+  }
 }

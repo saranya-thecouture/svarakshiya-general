@@ -1,9 +1,14 @@
 # Svarakshiya Fashion Academy — Brand Design Rulebook
 
-> **Website Alignment Note (`svarakshiya-general`):** The visual tokens, typography rules, layout blueprints, and photography standards below remain the source of truth. For the public main website, apply these explicit overrides:
+> **Website Alignment Note (`svarakshiya-general`):** The typography, photography, and component rules below remain the foundation for Svarakshiya deliverables. For the public main website (`svarakshiya-general`), apply these approved overrides (aligned pixel-for-pixel with `public/images/logo.png` and the calm 4-color heritage cadence):
 >
 > - Official institute name: **Svarakshiya Institute of Fashion Technology** (replaces _Svarakshiya Fashion Academy_).
-> - Community social proof: **100K+ Community**.
+> - Community social proof: **140K+ Community**.
+> - **Restrained 4-Color Website Palette** (replaces Forest Green / Blush Pink / Rose / Amber / Lemon Yellow on the public website):
+>   - **Warm Silk Cream:** `#FAF5EE` (recessed `#F2E9DC`, raised cards `#FFFFFF`) — continuous body canvas across About, Journey, Spotlight, Testimonials, and compliance pages.
+>   - **Royal Burgundy:** `#4D112A` (hover `#390C1E`) — exact `public/images/logo.png` background; dramatic Hero canvas, Footer bookend, headings, active step, and Learning Platform VIP card.
+>   - **Antique Couture Gold:** `#DEA144` — exact `public/images/logo.png` lettering; unified borders, hairline diamond rules, primary Hero CTA fill, checks, stars, and SVG drafting line art.
+>   - **Deep Espresso Ink:** `#1E1518` (muted `#5E504B`) — body copy and dark text on `#DEA144` gold buttons.
 > - **Public Pricing Rule:** Do **not** expose _21-Day Kurti Mastery Challenge_ or _Learning Platform_ pricing (such as the slide-deck offer figures below) anywhere on the public website. Those fees are visible exclusively inside the signed-in Student Learning Platform.
 
 > **Source of Truth:** Extracted directly from the final 26-slide **Kurti Pattern Making Masterclass (Web-Aligned Edition)** presentation (`1A1gTJ9YUjYktJGBuE1G_WOYWT17GAemOPMbxGmMLbXQ`) and verified HTML email templates (`email_template_1499.html`). Every future presentation, landing page, email, WhatsApp creative, and dashboard for **Svarakshiya Fashion Academy** must follow this system verbatim.

@@ -1,173 +1,233 @@
-import { useState } from 'react';
-import { LogIn, Menu, UserPlus, X } from 'lucide-react';
-import { BRAND, platformRoutes } from '../config/platform';
+import { useEffect, useRef, useState } from 'react';
+import { LogIn, Menu, X } from 'lucide-react';
+import { BRAND, CHALLENGE_ROUTE, platformRoutes } from '../config/platform';
 
 interface NavbarProps {
   onNavigate: (path: string, sectionId?: string) => void;
   onOpenPortalModal: (intent: 'login' | 'signup') => void;
+  currentPath: string;
 }
 
-export function Navbar({ onNavigate, onOpenPortalModal }: NavbarProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
+const HOME_SCROLL_ITEMS = [
+  { id: 'masterclass', label: '3-Hour Masterclass' },
+  { id: 'about', label: 'Meet Saranya' },
+] as const;
 
-  const handleSectionClick = (sectionId: string) => {
+export function Navbar({ onNavigate, onOpenPortalModal, currentPath }: NavbarProps) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('');
+  const toggleBtnRef = useRef<HTMLButtonElement>(null);
+
+  const isHome = currentPath === '/';
+  const isChallengePage = currentPath === CHALLENGE_ROUTE;
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 18);
+
+      if (!isHome) {
+        setActiveSection('');
+        return;
+      }
+
+      const probeY = window.scrollY + 180;
+      let current = '';
+      for (const item of HOME_SCROLL_ITEMS) {
+        const el = document.getElementById(item.id);
+        if (el && el.offsetTop <= probeY) {
+          current = item.id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [isHome]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false);
+        toggleBtnRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
+
+  const handleHomeAnchorClick = (event: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+    event.preventDefault();
     setMobileOpen(false);
     onNavigate('/', sectionId);
   };
 
-  const renderAuthActions = (isMobile = false) => {
-    const wrapperClass = isMobile
-      ? 'flex flex-col gap-2.5 pt-3 border-t border-stone-border'
-      : 'flex items-center gap-2.5';
-    const baseBtn =
-      'inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-colors cursor-pointer whitespace-nowrap font-heading';
+  const handleChallengeClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    setMobileOpen(false);
+    onNavigate(CHALLENGE_ROUTE);
+  };
+
+  const renderStudentLogin = (isMobile = false) => {
+    const classes = isMobile
+      ? 'inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-burgundy px-4 py-2.5 font-heading text-sm font-semibold text-cream transition-colors hover:bg-burgundy-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy'
+      : 'inline-flex min-h-[40px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-burgundy bg-transparent px-4 py-2 font-heading text-[12.5px] font-semibold text-burgundy transition-colors hover:bg-burgundy hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy';
+
+    if (platformRoutes.login) {
+      return (
+        <a href={platformRoutes.login} className={classes}>
+          <LogIn className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          Student login
+        </a>
+      );
+    }
 
     return (
-      <div className={wrapperClass}>
-        {platformRoutes.login ? (
-          <a
-            href={platformRoutes.login}
-            className={`${baseBtn} border border-burgundy text-burgundy hover:bg-blush-bg/60`}
-          >
-            <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
-            Login
-          </a>
-        ) : (
-          <button
-            type="button"
-            onClick={() => {
-              setMobileOpen(false);
-              onOpenPortalModal('login');
-            }}
-            className={`${baseBtn} border border-burgundy text-burgundy hover:bg-blush-bg/60`}
-          >
-            <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
-            Login
-          </button>
-        )}
-
-        {platformRoutes.signup ? (
-          <a
-            href={platformRoutes.signup}
-            className={`${baseBtn} bg-burgundy text-white shadow-sm hover:bg-burgundy-hover`}
-          >
-            <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
-            Sign Up
-          </a>
-        ) : (
-          <button
-            type="button"
-            onClick={() => {
-              setMobileOpen(false);
-              onOpenPortalModal('signup');
-            }}
-            className={`${baseBtn} bg-burgundy text-white shadow-sm hover:bg-burgundy-hover`}
-          >
-            <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
-            Sign Up
-          </button>
-        )}
-      </div>
+      <button
+        type="button"
+        onClick={() => {
+          setMobileOpen(false);
+          onOpenPortalModal('login');
+        }}
+        className={`${classes} cursor-pointer`}
+      >
+        <LogIn className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        Student login
+      </button>
     );
   };
 
   return (
     <header className="sticky top-0 z-40">
-      {/* Top Burgundy Focal Accent Stripe per DESIGN_RULEBOOK.md Section 4.1 */}
-      <div className="h-[6px] w-full bg-burgundy" aria-hidden="true" />
-
-      <div className="border-b border-stone-border bg-cream/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-6 lg:px-8">
-          <button
-            type="button"
-            onClick={() => onNavigate('/')}
-            className="flex min-w-0 cursor-pointer items-center gap-2.5 text-left"
+      <div
+        className={`border-b backdrop-blur-md transition-all duration-300 ${
+          scrolled
+            ? 'border-gold/55 bg-cream/98 shadow-[0_8px_28px_-14px_rgba(77,17,42,0.22)]'
+            : 'border-gold/30 bg-cream/95'
+        }`}
+      >
+        <div className="mx-auto flex h-[78px] max-w-7xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-6 lg:px-8">
+          <a
+            href="/"
+            onClick={(event) => {
+              event.preventDefault();
+              setMobileOpen(false);
+              onNavigate('/');
+            }}
+            className="group flex min-w-0 flex-1 items-center gap-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy sm:gap-3 lg:flex-none lg:shrink-0"
             aria-label={`${BRAND.name} home`}
           >
-            <img
-              src="/favicon-32x32.png"
-              alt=""
-              width={32}
-              height={32}
-              className="h-8 w-8 shrink-0 rounded-lg border border-stone-border bg-white object-contain p-0.5"
-            />
-            <div className="min-w-0 leading-none">
-              <div className="truncate font-heading text-[17px] font-bold tracking-tight text-charcoal">
-                {BRAND.shortName}
-              </div>
-              <div className="mt-1 truncate text-[9px] font-semibold tracking-[0.11em] text-berry uppercase">
-                {BRAND.subtitle}
-              </div>
+            <div className="h-[48px] w-[72px] shrink-0 overflow-hidden rounded-xl border border-gold/55 bg-burgundy shadow-xs transition-transform duration-200 group-hover:scale-[1.03] sm:h-[56px] sm:w-[84px]">
+              <img
+                src="/images/full_logo.webp"
+                alt={BRAND.shortName}
+                width={480}
+                height={316}
+                decoding="async"
+                className="h-full w-full object-cover object-center"
+              />
             </div>
-          </button>
+            <span className="min-w-0 font-heading text-[10px] leading-tight font-bold tracking-[0.06em] text-burgundy uppercase sm:whitespace-nowrap sm:text-[15px] sm:tracking-[0.08em]">
+              {BRAND.subtitle}
+            </span>
+          </a>
 
-          {/* Desktop nav */}
-          <div className="hidden items-center gap-7 md:flex">
-            <nav className="flex items-center gap-6" aria-label="Main navigation">
-              <button
-                type="button"
-                onClick={() => handleSectionClick('about')}
-                className="cursor-pointer font-heading text-[13px] font-semibold text-body transition-colors hover:text-burgundy"
-              >
-                About
-              </button>
-              <button
-                type="button"
-                onClick={() => handleSectionClick('programs')}
-                className="cursor-pointer font-heading text-[13px] font-semibold text-body transition-colors hover:text-burgundy"
-              >
-                Programs
-              </button>
-              <button
-                type="button"
-                onClick={() => handleSectionClick('testimonials')}
-                className="cursor-pointer font-heading text-[13px] font-semibold text-body transition-colors hover:text-burgundy"
-              >
-                Testimonials
-              </button>
-            </nav>
-            {renderAuthActions(false)}
-          </div>
+          {/* Simplified Desktop Navigation: 21-Day Challenge, 3-Hour Masterclass, Meet Saranya, Student login */}
+          <nav className="hidden items-center gap-3 lg:flex xl:gap-6" aria-label="Main navigation">
+            <a
+              href={CHALLENGE_ROUTE}
+              onClick={handleChallengeClick}
+              aria-current={isChallengePage ? 'page' : undefined}
+              className={`relative inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full border px-3 py-2 font-heading text-[12px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy xl:px-3.5 xl:text-[12.5px] ${
+                isChallengePage
+                  ? 'border-gold bg-burgundy text-cream'
+                  : 'border-gold/75 bg-cream-muted/80 text-burgundy hover:border-burgundy hover:bg-burgundy hover:text-cream'
+              }`}
+            >
+              21-Day Challenge
+            </a>
 
-          {/* Mobile menu toggle */}
+            {HOME_SCROLL_ITEMS.map((item) => {
+              const isActive = isHome && activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`/#${item.id}`}
+                  onClick={(event) => handleHomeAnchorClick(event, item.id)}
+                  className={`relative inline-flex min-h-[40px] items-center whitespace-nowrap py-1 font-heading text-[12.5px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy xl:text-[13px] ${
+                    isActive ? 'text-burgundy' : 'text-ink hover:text-burgundy'
+                  }`}
+                >
+                  {item.label}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute right-0 -bottom-0.5 left-0 h-[2px] rounded-full bg-gold transition-transform duration-200 ${
+                      isActive ? 'scale-x-100' : 'scale-x-0'
+                    }`}
+                  />
+                </a>
+              );
+            })}
+
+            {renderStudentLogin(false)}
+          </nav>
+
+          {/* Mobile / Tablet menu toggle */}
           <button
+            ref={toggleBtnRef}
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-stone-border bg-white text-charcoal md:hidden"
+            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-gold/50 bg-white text-burgundy transition-colors hover:border-burgundy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy lg:hidden"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-panel"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
           </button>
         </div>
 
-        {/* Mobile menu panel */}
+        {/* Compact Mobile / Tablet Navigation: two programs first */}
         {mobileOpen && (
-          <div className="border-t border-stone-border bg-cream px-5 py-4 shadow-md md:hidden">
-            <nav className="flex flex-col gap-3 pb-3" aria-label="Mobile navigation">
-              <button
-                type="button"
-                onClick={() => handleSectionClick('about')}
-                className="cursor-pointer py-1 text-left font-heading text-sm font-semibold text-body hover:text-burgundy"
+          <div
+            id="mobile-nav-panel"
+            className="stage-fade border-t border-gold/30 bg-cream px-5 py-4 shadow-md lg:hidden"
+          >
+            <nav className="flex flex-col gap-2 pb-3" aria-label="Mobile navigation">
+              <a
+                href={CHALLENGE_ROUTE}
+                onClick={handleChallengeClick}
+                aria-current={isChallengePage ? 'page' : undefined}
+                className={`inline-flex min-h-[44px] items-center rounded-xl border px-3.5 py-2.5 font-heading text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy ${
+                  isChallengePage
+                    ? 'border-gold bg-burgundy text-cream'
+                    : 'border-gold/70 bg-cream-muted text-burgundy'
+                }`}
               >
-                About
-              </button>
-              <button
-                type="button"
-                onClick={() => handleSectionClick('programs')}
-                className="cursor-pointer py-1 text-left font-heading text-sm font-semibold text-body hover:text-burgundy"
+                21-Day Challenge
+              </a>
+              <a
+                href="/#masterclass"
+                onClick={(event) => handleHomeAnchorClick(event, 'masterclass')}
+                className="inline-flex min-h-[44px] items-center rounded-xl border border-gold/40 bg-white px-3.5 py-2.5 font-heading text-sm font-semibold text-burgundy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
               >
-                Programs
-              </button>
-              <button
-                type="button"
-                onClick={() => handleSectionClick('testimonials')}
-                className="cursor-pointer py-1 text-left font-heading text-sm font-semibold text-body hover:text-burgundy"
+                3-Hour Masterclass
+              </a>
+              <a
+                href="/#about"
+                onClick={(event) => handleHomeAnchorClick(event, 'about')}
+                className="inline-flex min-h-[44px] items-center px-3.5 py-2 font-heading text-sm font-semibold text-ink hover:text-burgundy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
               >
-                Testimonials
-              </button>
+                Meet Saranya
+              </a>
             </nav>
-            {renderAuthActions(true)}
+            <div className="border-t border-gold/30 pt-3">{renderStudentLogin(true)}</div>
           </div>
         )}
       </div>

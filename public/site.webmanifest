@@ -1,0 +1,21 @@
+{
+  "name": "Svarakshiya Institute of Fashion Technology",
+  "short_name": "Svarakshiya",
+  "description": "Online fashion education institute led by Saranya Rambhilash. Master accurate measurements, kurti pattern drafting, and custom-fit garment construction.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#faf5ee",
+  "theme_color": "#4d112a",
+  "icons": [
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

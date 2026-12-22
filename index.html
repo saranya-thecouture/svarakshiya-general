@@ -3,35 +3,57 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4d112a" />
+    <meta name="robots" content="index, follow" />
     <title>
       Svarakshiya Institute of Fashion Technology — Pattern Making &amp; Garment Construction
     </title>
     <meta
       name="description"
-      content="Svarakshiya Institute of Fashion Technology led by Saranya Rambhilash. Empowering 1 Million women to master pattern making and garment construction with confidence."
+      content="Svarakshiya Institute of Fashion Technology led by Saranya Rambhilash (140K+ Community). Master accurate body measurements, kurti pattern drafting, and custom-fit garment construction."
     />
+    <link rel="canonical" href="https://svarakshiya.com/" />
+
     <meta property="og:site_name" content="Svarakshiya Institute of Fashion Technology" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://svarakshiya.com/" />
     <meta
       property="og:title"
       content="Svarakshiya Institute of Fashion Technology — Pattern Making &amp; Garment Construction"
     />
     <meta
       property="og:description"
-      content="Master accurate measurements, professional kurti pattern drafting, and custom-fit garment construction with Saranya Rambhilash."
+      content="Svarakshiya Institute of Fashion Technology led by Saranya Rambhilash (140K+ Community). Master accurate body measurements, kurti pattern drafting, and custom-fit garment construction."
     />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="/images/saranya-blue-saree.jpg" />
+    <meta property="og:image" content="https://svarakshiya.com/images/og-svarakshiya.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Svarakshiya Institute of Fashion Technology — Pattern Making and Garment Construction led by Saranya Rambhilash"
+    />
+
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
       content="Svarakshiya Institute of Fashion Technology — Pattern Making &amp; Garment Construction"
     />
-    <meta name="twitter:image" content="/images/saranya-blue-saree.jpg" />
+    <meta
+      name="twitter:description"
+      content="Svarakshiya Institute of Fashion Technology led by Saranya Rambhilash (140K+ Community). Master accurate body measurements, kurti pattern drafting, and custom-fit garment construction."
+    />
+    <meta name="twitter:image" content="https://svarakshiya.com/images/og-svarakshiya.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Svarakshiya Institute of Fashion Technology — Pattern Making and Garment Construction led by Saranya Rambhilash"
+    />
 
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -43,22 +65,68 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "EducationalOrganization",
-        "name": "Svarakshiya Institute of Fashion Technology",
-        "url": "https://svarakshiya.com/",
-        "email": "info@svarakshiya.com",
-        "founder": {
-          "@type": "Person",
-          "name": "Saranya Rambhilash"
-        },
-        "sameAs": [
-          "https://www.instagram.com/saranya_thecouture",
-          "https://www.youtube.com/@Saranya_thecouture"
+        "@graph": [
+          {
+            "@type": "EducationalOrganization",
+            "@id": "https://svarakshiya.com/#organization",
+            "name": "Svarakshiya Institute of Fashion Technology",
+            "description": "Online fashion education institute led by Saranya Rambhilash, empowering women to master pattern making, kurti drafting, and garment construction with confidence.",
+            "url": "https://svarakshiya.com/",
+            "logo": "https://svarakshiya.com/images/brand-logo.jpg",
+            "image": "https://svarakshiya.com/images/og-svarakshiya.jpg",
+            "email": "info@svarakshiya.com",
+            "founder": {
+              "@type": "Person",
+              "name": "Saranya Rambhilash"
+            },
+            "sameAs": [
+              "https://www.instagram.com/saranya_thecouture",
+              "https://www.youtube.com/@Saranya_thecouture"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://svarakshiya.com/#website",
+            "url": "https://svarakshiya.com/",
+            "name": "Svarakshiya Institute of Fashion Technology",
+            "publisher": { "@id": "https://svarakshiya.com/#organization" },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "Course",
+            "@id": "https://svarakshiya.com/21-day-kurti-mastery-challenge#course",
+            "name": "21 Day Kurti Mastery Challenge",
+            "description": "A 21-day guided online program covering kurti measurements, drafting, cutting, stitching, necklines, sleeves, and finishing with 3 live mentor Q&A sessions and 10 bonus resources.",
+            "url": "https://svarakshiya.com/21-day-kurti-mastery-challenge",
+            "provider": { "@id": "https://svarakshiya.com/#organization" },
+            "offers": {
+              "@type": "Offer",
+              "price": "7999",
+              "priceCurrency": "INR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://svarakshiya.com/21-day-kurti-mastery-challenge"
+            }
+          },
+          {
+            "@type": "Course",
+            "@id": "https://svarakshiya.com/3hours-kurtipatternmakingmastery#course",
+            "name": "3-Hour Kurti Pattern Making Masterclass",
+            "description": "Interactive 3-hour live Zoom workshop covering body measurements, kurti pattern drafting formulas, and custom-fit construction techniques with 5 attendance bonus guides.",
+            "url": "https://svarakshiya.com/3hours-kurtipatternmakingmastery",
+            "provider": { "@id": "https://svarakshiya.com/#organization" },
+            "offers": {
+              "@type": "Offer",
+              "price": "199",
+              "priceCurrency": "INR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://svarakshiya.com/3hours-kurtipatternmakingmastery"
+            }
+          }
         ]
       }
     </script>
   </head>
-  <body class="bg-cream text-body antialiased">
+  <body class="bg-cream text-ink antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
