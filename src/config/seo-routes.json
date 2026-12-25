@@ -83,6 +83,41 @@
         }
       }
     },
+    "/3hours-kurtipatternmakingmastery": {
+      "title": "3-Hour Live Kurti Pattern Making Masterclass — Svarakshiya Institute of Fashion Technology",
+      "description": "Draft perfect-fit kurtis to your exact measurements in a 3-hour live online workshop with Saranya Rambhilash. Includes 4 printable bonus reference guides. Fee ₹199/-.",
+      "canonicalPath": "/3hours-kurtipatternmakingmastery",
+      "courseSchema": {
+        "@context": "https://schema.org",
+        "@type": "Course",
+        "@id": "https://svarakshiya.com/3hours-kurtipatternmakingmastery#course",
+        "name": "3-Hour Live Kurti Pattern Making Masterclass",
+        "description": "3-hour live online workshop covering body measurements, back/front/sleeve kurti pattern drafting, and custom-fit adjustments with live Q&A.",
+        "url": "https://svarakshiya.com/3hours-kurtipatternmakingmastery",
+        "inLanguage": ["en", "ta"],
+        "provider": {
+          "@type": "EducationalOrganization",
+          "name": "Svarakshiya Institute of Fashion Technology",
+          "sameAs": "https://svarakshiya.com/"
+        },
+        "instructor": {
+          "@type": "Person",
+          "name": "Saranya Rambhilash"
+        },
+        "hasCourseInstance": {
+          "@type": "CourseInstance",
+          "courseMode": "online"
+        },
+        "offers": {
+          "@type": "Offer",
+          "category": "Paid",
+          "price": "199",
+          "priceCurrency": "INR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://svarakshiya.com/3hours-kurtipatternmakingmastery"
+        }
+      }
+    },
     "/pricing": {
       "title": "Pricing — Svarakshiya Institute of Fashion Technology",
       "description": "Transparent INR pricing for the 3-Hour Kurti Pattern Making Masterclass (₹199/-) and the 21-Day Kurti Mastery Challenge (₹7,999/-, complete value ₹22,990/-).",

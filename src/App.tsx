@@ -5,6 +5,7 @@ import { ChallengePage } from './components/ChallengePage';
 import { FinalDecisionSection } from './components/FinalDecisionSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
+import { KurtiMasterclassPage } from './components/KurtiMasterclassPage';
 import { LearningPlatformSection } from './components/LearningPlatformSection';
 import { LegalPage } from './components/LegalPage';
 import { MasterclassSection } from './components/MasterclassSection';
@@ -13,7 +14,7 @@ import { PortalModal, type PortalModalIntent } from './components/PortalModal';
 import { ProgramComparisonSection } from './components/ProgramComparisonSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { COMPLIANCE_ROUTES, type ComplianceRoute } from './config/legal';
-import { BLOUSE_MASTERCLASS_ROUTE, CHALLENGE_ROUTE } from './config/platform';
+import { BLOUSE_MASTERCLASS_ROUTE, CHALLENGE_ROUTE, MASTERCLASS_ROUTE } from './config/platform';
 import { applyRouteSeo } from './config/seo';
 import { trackPageView } from './lib/analytics';
 
@@ -35,18 +36,21 @@ export function App() {
   const activeComplianceRoute = isComplianceRoute(currentPath) ? currentPath : null;
   const isChallengeRoute = currentPath === CHALLENGE_ROUTE;
   const isBlouseRoute = currentPath === BLOUSE_MASTERCLASS_ROUTE;
+  const isMasterclassRoute = currentPath === MASTERCLASS_ROUTE;
 
   useEffect(() => {
     const resolvedPath = isChallengeRoute
       ? CHALLENGE_ROUTE
       : isBlouseRoute
         ? BLOUSE_MASTERCLASS_ROUTE
-        : activeComplianceRoute
-          ? activeComplianceRoute
-          : '/';
+        : isMasterclassRoute
+          ? MASTERCLASS_ROUTE
+          : activeComplianceRoute
+            ? activeComplianceRoute
+            : '/';
     const seo = applyRouteSeo(resolvedPath);
     trackPageView(currentPath, seo.title);
-  }, [activeComplianceRoute, currentPath, isBlouseRoute, isChallengeRoute]);
+  }, [activeComplianceRoute, currentPath, isBlouseRoute, isChallengeRoute, isMasterclassRoute]);
 
   useEffect(() => {
     const onPopState = () => {
@@ -108,6 +112,8 @@ export function App() {
         <ChallengePage onNavigate={handleNavigate} />
       ) : isBlouseRoute ? (
         <BlouseMasterclassPage onNavigate={handleNavigate} />
+      ) : isMasterclassRoute ? (
+        <KurtiMasterclassPage onNavigate={handleNavigate} />
       ) : activeComplianceRoute ? (
         <LegalPage
           route={activeComplianceRoute}

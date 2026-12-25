@@ -16,9 +16,10 @@ export const BRAND = {
   youtubeUrl: 'https://www.youtube.com/@Saranya_thecouture',
 } as const;
 
-export const MASTERCLASS_URL = 'https://svarakshiya.com/3hours-kurtipatternmakingmastery';
 export const CHALLENGE_ROUTE = '/21-day-kurti-mastery-challenge';
 export const BLOUSE_MASTERCLASS_ROUTE = '/2-day-blouse-masterclass';
+export const MASTERCLASS_ROUTE = '/3hours-kurtipatternmakingmastery';
+export const MASTERCLASS_URL = MASTERCLASS_ROUTE;
 
 /**
  * Single top-level configuration constant for the live Student Learning Platform URL.
