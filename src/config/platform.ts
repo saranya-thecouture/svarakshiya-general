@@ -34,6 +34,10 @@ export const PLATFORM_URL: string | null = (envPlatformUrl || DEFAULT_PLATFORM_U
   '',
 );
 
+const envApiUrl = import.meta.env.VITE_API_URL?.trim();
+
+export const API_BASE_URL: string = (envApiUrl || PLATFORM_URL || '').replace(/\/+$/, '');
+
 export const platformRoutes = {
   login: PLATFORM_URL ? `${PLATFORM_URL}/login` : null,
   signup: PLATFORM_URL ? `${PLATFORM_URL}/signup` : null,

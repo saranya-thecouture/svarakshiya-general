@@ -1,21 +1,10 @@
 import { useState } from 'react';
-import { ArrowRight, CheckCircle2, Mail, MessageCircle } from 'lucide-react';
+import { AlertCircle, ArrowRight, CheckCircle2, Loader2, Mail, MessageCircle } from 'lucide-react';
 import { COUNTRY_CODES } from '../data/blouseMasterclass';
-import { BRAND } from '../config/platform';
+import { API_BASE_URL, BRAND } from '../config/platform';
 
 export type SkillLevel = 'Beginner' | 'Intermediate' | 'Advanced';
 export type MasterclassProgramSlug = '2-day-blouse-masterclass' | '3-hour-kurti-masterclass';
-
-export interface ProgramRegistrationPayload {
-  fullName: string;
-  email: string;
-  countryCode: string;
-  whatsappDigits: string;
-  whatsappE164: string;
-  skillLevel: SkillLevel;
-  program: MasterclassProgramSlug;
-  amountInr: number;
-}
 
 interface ProgramRegistrationFormProps {
   program: MasterclassProgramSlug;
@@ -25,6 +14,43 @@ interface ProgramRegistrationFormProps {
   idPrefix?: string;
   onNavigate: (path: string, sectionId?: string) => void;
   nameInputRef?: React.RefObject<HTMLInputElement | null>;
+}
+
+interface ConfirmedEnrollment {
+  fullName: string;
+  email: string;
+  whatsapp: string;
+  passId: string;
+  programTitle: string;
+  whatsappGroupUrl: string | null;
+}
+
+interface RazorpayHandlerResponse {
+  razorpay_order_id: string;
+  razorpay_payment_id: string;
+  razorpay_signature: string;
+}
+
+interface RazorpayOptions {
+  key: string;
+  amount: number;
+  currency: string;
+  name: string;
+  description: string;
+  order_id: string;
+  prefill: { name: string; email: string; contact: string };
+  theme: { color: string };
+  handler: (response: RazorpayHandlerResponse) => void;
+  modal?: { ondismiss?: () => void };
+}
+
+declare global {
+  interface Window {
+    Razorpay?: new (options: RazorpayOptions) => {
+      open: () => void;
+      on: (event: string, cb: (res: { error?: { description?: string } }) => void) => void;
+    };
+  }
 }
 
 const SKILL_LEVELS: readonly SkillLevel[] = ['Beginner', 'Intermediate', 'Advanced'];
@@ -37,10 +63,31 @@ interface FormErrors {
   skillLevel?: string;
 }
 
+function loadRazorpayScript(): Promise<boolean> {
+  if (typeof window !== 'undefined' && window.Razorpay) {
+    return Promise.resolve(true);
+  }
+  return new Promise((resolve) => {
+    const existing = document.querySelector<HTMLScriptElement>(
+      'script[src="https://checkout.razorpay.com/v1/checkout.js"]',
+    );
+    if (existing) {
+      existing.addEventListener('load', () => resolve(true), { once: true });
+      existing.addEventListener('error', () => resolve(false), { once: true });
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.async = true;
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+}
+
 export function ProgramRegistrationForm({
   program,
   programTitle,
-  amountInr,
   priceDisplay,
   idPrefix = 'reg',
   onNavigate,
@@ -52,7 +99,9 @@ export function ProgramRegistrationForm({
   const [whatsappDigits, setWhatsappDigits] = useState('');
   const [skillLevel, setSkillLevel] = useState<SkillLevel | ''>('');
   const [errors, setErrors] = useState<FormErrors>({});
-  const [submittedPayload, setSubmittedPayload] = useState<ProgramRegistrationPayload | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [paymentError, setPaymentError] = useState<string | null>(null);
+  const [confirmed, setConfirmed] = useState<ConfirmedEnrollment | null>(null);
 
   const selectedCountry = COUNTRY_CODES.find((c) => c.code === countryCode) ?? COUNTRY_CODES[0];
 
@@ -65,11 +114,9 @@ export function ProgramRegistrationForm({
     if (trimmedName.length < 2) {
       nextErrors.fullName = 'Please enter your full name (at least 2 characters).';
     }
-
     if (!EMAIL_PATTERN.test(trimmedEmail)) {
       nextErrors.email = 'Please enter a valid Email ID.';
     }
-
     if (!digitsOnly) {
       nextErrors.whatsapp = 'Please enter your WhatsApp number.';
     } else if (
@@ -84,16 +131,15 @@ export function ProgramRegistrationForm({
     } else if (countryCode === '+91' && !/^[6-9]/.test(digitsOnly)) {
       nextErrors.whatsapp = 'Indian mobile numbers must start with 6, 7, 8, or 9.';
     }
-
     if (!skillLevel) {
       nextErrors.skillLevel = 'Please select your current skill level.';
     }
-
     return nextErrors;
   };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setPaymentError(null);
     const nextErrors = validate();
     setErrors(nextErrors);
 
@@ -102,22 +148,132 @@ export function ProgramRegistrationForm({
     }
 
     const digitsOnly = whatsappDigits.replace(/\D/g, '');
-    const payload: ProgramRegistrationPayload = {
-      fullName: fullName.trim(),
-      email: email.trim(),
-      countryCode,
-      whatsappDigits: digitsOnly,
-      whatsappE164: `${countryCode}${digitsOnly}`,
-      skillLevel,
-      program,
-      amountInr,
-    };
+    const whatsappE164 = `${countryCode}${digitsOnly}`;
+    setSubmitting(true);
 
-    // TODO: Wire Razorpay order creation & checkout modal here.
-    setSubmittedPayload(payload);
+    try {
+      const loaded = await loadRazorpayScript();
+      if (!loaded || !window.Razorpay) {
+        throw new Error(
+          'Razorpay checkout could not load. Please disable ad-blockers and try again.',
+        );
+      }
+
+      const orderRes = await fetch(`${API_BASE_URL}/api/v1/public/workshops/create-order`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          program,
+          fullName: fullName.trim(),
+          email: email.trim(),
+          whatsapp: whatsappE164,
+          skillLevel,
+        }),
+      });
+
+      const orderData = (await orderRes.json()) as {
+        registrationId?: string;
+        orderId?: string;
+        amountInPaise?: number;
+        currency?: string;
+        keyId?: string;
+        programTitle?: string;
+        error?: { message?: string };
+      };
+
+      if (!orderRes.ok || !orderData.orderId || !orderData.keyId || !orderData.registrationId) {
+        throw new Error(
+          orderData.error?.message || 'Unable to initialize Razorpay order. Please try again.',
+        );
+      }
+
+      const registrationId = orderData.registrationId;
+
+      const rzp = new window.Razorpay({
+        key: orderData.keyId,
+        amount: orderData.amountInPaise ?? 0,
+        currency: orderData.currency ?? 'INR',
+        name: BRAND.name,
+        description: orderData.programTitle ?? programTitle,
+        order_id: orderData.orderId,
+        prefill: {
+          name: fullName.trim(),
+          email: email.trim(),
+          contact: whatsappE164,
+        },
+        theme: { color: '#4D112A' },
+        handler: async (response) => {
+          try {
+            const verifyRes = await fetch(`${API_BASE_URL}/api/v1/public/workshops/verify`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                registrationId,
+                razorpayOrderId: response.razorpay_order_id,
+                razorpayPaymentId: response.razorpay_payment_id,
+                razorpaySignature: response.razorpay_signature,
+              }),
+            });
+            const verifyData = (await verifyRes.json()) as {
+              verified?: boolean;
+              passId?: string;
+              programTitle?: string;
+              email?: string;
+              whatsapp?: string;
+              whatsappGroupUrl?: string | null;
+              error?: { message?: string };
+            };
+            if (!verifyRes.ok || !verifyData.verified || !verifyData.passId) {
+              throw new Error(verifyData.error?.message || 'Payment verification failed.');
+            }
+            setConfirmed({
+              fullName: fullName.trim(),
+              email: verifyData.email ?? email.trim(),
+              whatsapp: verifyData.whatsapp ?? whatsappE164,
+              passId: verifyData.passId,
+              programTitle: verifyData.programTitle ?? programTitle,
+              whatsappGroupUrl: verifyData.whatsappGroupUrl ?? null,
+            });
+          } catch (err) {
+            setPaymentError(
+              err instanceof Error ? err.message : 'Unable to verify payment. Contact support.',
+            );
+          } finally {
+            setSubmitting(false);
+          }
+        },
+        modal: {
+          ondismiss: () => {
+            setSubmitting(false);
+            setPaymentError('Payment was cancelled. Click below to retry.');
+            void fetch(`${API_BASE_URL}/api/v1/public/workshops/mark-failed`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ registrationId, reason: 'Checkout dismissed by user' }),
+            }).catch(() => {});
+          },
+        },
+      });
+
+      rzp.on('payment.failed', (res) => {
+        setSubmitting(false);
+        const reason = res.error?.description || 'Payment failed';
+        setPaymentError(`${reason}. Please try again.`);
+        void fetch(`${API_BASE_URL}/api/v1/public/workshops/mark-failed`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ registrationId, reason }),
+        }).catch(() => {});
+      });
+
+      rzp.open();
+    } catch (err) {
+      setSubmitting(false);
+      setPaymentError(err instanceof Error ? err.message : 'Failed to start payment checkout.');
+    }
   };
 
-  if (submittedPayload) {
+  if (confirmed) {
     return (
       <div
         role="status"
@@ -127,29 +283,24 @@ export function ProgramRegistrationForm({
         <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-burgundy text-gold">
           <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
         </div>
-        <h3 className="mt-4 font-heading text-xl font-bold text-burgundy">
-          Registration Details Saved
-        </h3>
+        <h3 className="mt-4 font-heading text-xl font-bold text-burgundy">Enrollment Confirmed!</h3>
         <p className="mt-2 font-body text-sm leading-relaxed text-ink">
-          Thank you, <strong className="font-semibold">{submittedPayload.fullName}</strong>. Your
-          details for the <strong>{programTitle}</strong> are validated and ready for online
-          payment.
+          Thank you, <strong className="font-semibold">{confirmed.fullName}</strong>. Your seat for{' '}
+          <strong>{confirmed.programTitle}</strong> is officially confirmed.
         </p>
 
         <dl className="mt-4 space-y-2 rounded-xl border border-gold/45 bg-white p-4 font-body text-xs">
           <div className="flex flex-wrap justify-between gap-2">
+            <dt className="font-semibold text-ink-muted">Pass ID</dt>
+            <dd className="font-heading font-bold text-burgundy">{confirmed.passId}</dd>
+          </div>
+          <div className="flex flex-wrap justify-between gap-2">
             <dt className="font-semibold text-ink-muted">Email ID</dt>
-            <dd className="font-medium text-burgundy break-all">{submittedPayload.email}</dd>
+            <dd className="font-medium text-burgundy break-all">{confirmed.email}</dd>
           </div>
           <div className="flex flex-wrap justify-between gap-2">
             <dt className="font-semibold text-ink-muted">WhatsApp</dt>
-            <dd className="font-medium text-burgundy">
-              {submittedPayload.countryCode} {submittedPayload.whatsappDigits}
-            </dd>
-          </div>
-          <div className="flex flex-wrap justify-between gap-2">
-            <dt className="font-semibold text-ink-muted">Skill Level</dt>
-            <dd className="font-medium text-burgundy">{submittedPayload.skillLevel}</dd>
+            <dd className="font-medium text-burgundy">{confirmed.whatsapp}</dd>
           </div>
           <div className="flex flex-wrap justify-between gap-2 border-t border-gold/30 pt-2">
             <dt className="font-semibold text-ink-muted">Course Fee</dt>
@@ -157,9 +308,21 @@ export function ProgramRegistrationForm({
           </div>
         </dl>
 
+        {confirmed.whatsappGroupUrl && (
+          <a
+            href={confirmed.whatsappGroupUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-emerald-700 px-5 py-2.5 font-heading text-sm font-bold text-white shadow-sm transition-colors hover:bg-emerald-800"
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            Join Official Student WhatsApp Community
+          </a>
+        )}
+
         <p className="mt-4 font-body text-xs leading-relaxed text-ink-muted">
-          Secure Razorpay checkout will be activated here shortly. No payment has been charged yet.
-          For immediate assistance, write to{' '}
+          We have sent your confirmation and session details to{' '}
+          <strong className="text-ink">{confirmed.email}</strong>. Need help? Contact{' '}
           <a
             href={`mailto:${BRAND.supportEmail}`}
             className="font-semibold text-burgundy underline decoration-gold/80 underline-offset-2"
@@ -168,14 +331,6 @@ export function ProgramRegistrationForm({
           </a>
           .
         </p>
-
-        <button
-          type="button"
-          onClick={() => setSubmittedPayload(null)}
-          className="mt-5 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-full border border-burgundy bg-white px-5 py-2.5 font-heading text-sm font-semibold text-burgundy transition-colors hover:bg-cream-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
-        >
-          Edit registration details
-        </button>
       </div>
     );
   }
@@ -191,7 +346,17 @@ export function ProgramRegistrationForm({
   const skillErrorId = `${idPrefix}-skill-error`;
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-4">
+    <form onSubmit={(e) => void handleSubmit(e)} noValidate className="space-y-4">
+      {paymentError && (
+        <div
+          role="alert"
+          className="flex items-start gap-2 rounded-xl border border-burgundy/40 bg-burgundy/8 p-3 font-body text-xs text-burgundy"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{paymentError}</span>
+        </div>
+      )}
+
       <div>
         <label
           htmlFor={nameId}
@@ -371,15 +536,25 @@ export function ProgramRegistrationForm({
       <div className="pt-2">
         <button
           type="submit"
-          className="group inline-flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-burgundy px-6 py-3 font-heading text-sm font-bold text-cream shadow-md transition-all hover:-translate-y-0.5 hover:bg-burgundy-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
+          disabled={submitting}
+          className="group inline-flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-burgundy px-6 py-3 font-heading text-sm font-bold text-cream shadow-md transition-all hover:-translate-y-0.5 hover:bg-burgundy-hover disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
         >
-          <span>
-            Proceed to Register — <span className="font-noto">{priceDisplay}</span>
-          </span>
-          <ArrowRight
-            className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
-            aria-hidden="true"
-          />
+          {submitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              <span>Opening Razorpay Checkout...</span>
+            </>
+          ) : (
+            <>
+              <span>
+                Proceed to Pay — <span className="font-noto">{priceDisplay}</span>
+              </span>
+              <ArrowRight
+                className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </>
+          )}
         </button>
 
         <p className="mt-2.5 text-center font-body text-[11px] leading-relaxed text-ink-muted">
