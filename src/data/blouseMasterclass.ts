@@ -59,6 +59,9 @@ export const BLOUSE_MASTERCLASS_META = {
     'A focused, two-day technical masterclass designed to help learners understand the drafting, cutting and construction process for a Deep Neck 3-Dart Choli Blouse.',
   strikethroughValue: '₹14,999/-',
   actualPrice: '₹1,999/-',
+  bonusTotalValue: '₹16,298/-',
+  bonusSummary:
+    'Includes Bonus worth ₹16,298/- — Free (5 technical resources, 2-Month Learning Community Access & Mentor Support)',
   heroImage: '/images/blouse-choli-zari.webp',
   heroImageAlt: 'Burgundy silk Deep Neck 3-Dart Choli Blouse with antique gold zari border',
 } as const;

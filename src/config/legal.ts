@@ -99,13 +99,12 @@ export const PRICING_TIERS: PricingTier[] = [
     badge: 'Live Zoom • 9 & 10 Jan 2027',
     priceDisplay: BLOUSE_MASTERCLASS_META.actualPrice,
     anchorDisplay: BLOUSE_MASTERCLASS_META.strikethroughValue,
-    billingNote: 'Deep Neck – 3-Dart Choli Blouse • Live on Zoom (IST) • 60-day recording access',
+    billingNote: `Deep Neck – 3-Dart Choli Blouse • Live on Zoom (IST) • Bonus worth ${BLOUSE_MASTERCLASS_META.bonusTotalValue} — Free • 60-day recording access`,
     description:
       'A focused two-day technical masterclass covering measurements, contouring, 3-dart cup drafting, fabric cutting, construction, and finishing for a Deep Neck 3-Dart Choli Blouse.',
     features: [
       'Two live Zoom sessions in Tanglish & English (Beginner to Advanced)',
-      '5 technical learning resources included',
-      '2-month learning community access + mentor support via WhatsApp',
+      `Bonus worth ${BLOUSE_MASTERCLASS_META.bonusTotalValue} — Free (5 technical resources, 2-Month Learning Community Access & Mentor Support)`,
       '60-day recording access to revisit both sessions',
     ],
     status: 'available',

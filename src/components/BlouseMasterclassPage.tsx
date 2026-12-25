@@ -107,8 +107,13 @@ export function BlouseMasterclassPage({ onNavigate }: BlouseMasterclassPageProps
                   </span>
                 </div>
                 <span className="mt-0.5 font-body text-xs text-cream/90">
-                  Includes 5 technical resources, 2-month community, WhatsApp mentor support &amp;
-                  60-day recordings
+                  Includes Bonus worth{' '}
+                  <strong className="font-noto font-bold text-gold">
+                    {BLOUSE_MASTERCLASS_META.bonusTotalValue}
+                  </strong>{' '}
+                  — <strong className="font-semibold text-white">Free</strong> (5 technical
+                  resources, 2-Month Learning Community Access &amp; Mentor Support) + 60-day
+                  recordings
                 </span>
               </div>
 
@@ -435,8 +440,11 @@ export function BlouseMasterclassPage({ onNavigate }: BlouseMasterclassPageProps
               <HeritageRule />
             </div>
             <p className="mt-3 font-body text-sm text-ink-muted">
-              Five technical learning resources, two-month community access, WhatsApp mentor
-              support, and 60-day recordings — all bundled together with the 2-day live masterclass.
+              <strong className="font-noto font-bold text-burgundy">
+                Bonus worth {BLOUSE_MASTERCLASS_META.bonusTotalValue} — Free:
+              </strong>{' '}
+              5 technical resources, 2-Month Learning Community Access, and WhatsApp Mentor Support
+              — plus 60-day recordings bundled with the 2-day live masterclass.
             </p>
           </div>
 
@@ -495,7 +503,11 @@ export function BlouseMasterclassPage({ onNavigate }: BlouseMasterclassPageProps
           {/* Single Bundled Fee Ribbon */}
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-gold/75 bg-burgundy px-6 py-4 text-cream shadow-md">
             <p className="font-heading text-sm font-semibold text-cream sm:text-[15px]">
-              2-Day Live Masterclass + All 5 Resources + Community + Mentor Support + Recordings
+              2-Day Live Masterclass +{' '}
+              <span className="font-noto text-gold">
+                Bonus worth {BLOUSE_MASTERCLASS_META.bonusTotalValue} — Free
+              </span>{' '}
+              + 60-Day Recordings
             </p>
             <div className="flex items-baseline gap-2.5">
               <span className="font-noto text-base text-cream/70 line-through">
@@ -647,13 +659,12 @@ export function BlouseMasterclassPage({ onNavigate }: BlouseMasterclassPageProps
                     <span className="font-noto font-bold text-gold" aria-hidden="true">
                       ✔
                     </span>
-                    <span>5 technical learning resources included</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="font-noto font-bold text-gold" aria-hidden="true">
-                      ✔
+                    <span>
+                      <strong className="font-noto font-bold text-gold">
+                        Bonus worth {BLOUSE_MASTERCLASS_META.bonusTotalValue} — Free:
+                      </strong>{' '}
+                      5 technical resources, 2-Month Learning Community Access &amp; Mentor Support
                     </span>
-                    <span>2-month community + WhatsApp mentor support</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="font-noto font-bold text-gold" aria-hidden="true">

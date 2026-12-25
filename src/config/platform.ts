@@ -23,10 +23,9 @@ export const BLOUSE_MASTERCLASS_ROUTE = '/2-day-blouse-masterclass';
 /**
  * Single top-level configuration constant for the live Student Learning Platform URL.
  *
- * Override anytime via VITE_PLATFORM_URL in .env when migrating to a custom domain
- * (e.g., https://learn.svarakshiya.com or https://svarakshiya-web.vercel.app).
+ * Override anytime via VITE_PLATFORM_URL in .env if needed.
  */
-const DEFAULT_PLATFORM_URL = 'https://svarakshiya-web-preview.vercel.app';
+const DEFAULT_PLATFORM_URL = 'https://learn.svarakshiya.com';
 const envPlatformUrl = import.meta.env.VITE_PLATFORM_URL?.trim();
 
 export const PLATFORM_URL: string | null = (envPlatformUrl || DEFAULT_PLATFORM_URL).replace(

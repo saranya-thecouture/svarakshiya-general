@@ -210,8 +210,12 @@ export function ProgramComparisonSection({ onNavigate }: ProgramComparisonSectio
 
               <p className="mt-2 max-w-2xl font-body text-[13.5px] leading-relaxed text-ink-muted sm:text-sm">
                 Learn accurate measurements, 3-dart cup contouring, drafting, cutting, construction,
-                and finishing over two live Zoom sessions — with 5 technical resources, 2-month
-                community, WhatsApp mentor support, and 60-day recordings.
+                and finishing over two live Zoom sessions — includes{' '}
+                <strong className="font-noto font-semibold text-burgundy">
+                  Bonus worth {BLOUSE_MASTERCLASS_META.bonusTotalValue} — Free
+                </strong>{' '}
+                (5 technical resources, 2-Month Learning Community Access &amp; Mentor Support) +
+                60-day recordings.
               </p>
 
               <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
