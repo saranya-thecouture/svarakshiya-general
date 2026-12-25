@@ -32,22 +32,24 @@ export function Footer({ onNavigate }: FooterProps) {
             <button
               type="button"
               onClick={() => onNavigate('/')}
-              className="group flex cursor-pointer flex-col items-start text-left"
+              className="group flex cursor-pointer items-center gap-3 text-left"
               aria-label={`${BRAND.name} home`}
             >
-              <div className="h-[104px] w-[158px] overflow-hidden rounded-xl border border-gold/35 bg-burgundy shadow-xs transition-transform duration-200 group-hover:scale-[1.02]">
-                <img
-                  src="/images/full_logo.webp"
-                  alt={BRAND.shortName}
-                  width={480}
-                  height={316}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover object-center"
-                />
-              </div>
-              <div className="mt-2 pl-0.5 font-heading text-[15px] font-semibold tracking-[0.08em] text-gold uppercase">
-                {BRAND.subtitle}
+              <img
+                src="/images/brand-logo.png"
+                alt={BRAND.shortName}
+                loading="lazy"
+                decoding="async"
+                className="h-12 w-auto shrink-0 object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+              />
+              <span aria-hidden="true" className="h-8 w-px shrink-0 bg-gold/45" />
+              <div className="min-w-0 leading-[1.2]">
+                <div className="font-heading text-[11px] font-bold tracking-[0.08em] text-gold uppercase">
+                  Institute of
+                </div>
+                <div className="font-heading text-[11px] font-bold tracking-[0.08em] text-gold uppercase">
+                  Fashion Technology
+                </div>
               </div>
             </button>
 

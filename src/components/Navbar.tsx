@@ -134,22 +134,24 @@ export function Navbar({ onNavigate, onOpenPortalModal, currentPath }: NavbarPro
               setMobileOpen(false);
               onNavigate('/');
             }}
-            className="group flex min-w-0 flex-1 items-center gap-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy sm:gap-3 xl:flex-none xl:shrink-0"
+            className="group flex min-w-0 flex-1 items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy sm:gap-3 xl:flex-none xl:shrink-0"
             aria-label={`${BRAND.name} home`}
           >
-            <div className="h-[48px] w-[72px] shrink-0 overflow-hidden rounded-xl border border-gold/55 bg-burgundy shadow-xs transition-transform duration-200 group-hover:scale-[1.03] sm:h-[56px] sm:w-[84px]">
-              <img
-                src="/images/full_logo.webp"
-                alt={BRAND.shortName}
-                width={480}
-                height={316}
-                decoding="async"
-                className="h-full w-full object-cover object-center"
-              />
+            <img
+              src="/images/brand-logo.png"
+              alt={BRAND.shortName}
+              decoding="async"
+              className="h-10 w-auto shrink-0 object-contain transition-transform duration-200 group-hover:scale-[1.03] sm:h-11"
+            />
+            <span aria-hidden="true" className="hidden h-7 w-px shrink-0 bg-gold/55 sm:block" />
+            <div className="hidden min-w-0 leading-[1.18] sm:block">
+              <div className="truncate font-heading text-[10px] font-bold tracking-[0.08em] text-burgundy uppercase">
+                Institute of
+              </div>
+              <div className="truncate font-heading text-[10px] font-bold tracking-[0.08em] text-burgundy uppercase">
+                Fashion Technology
+              </div>
             </div>
-            <span className="min-w-0 font-heading text-[10px] leading-tight font-bold tracking-[0.06em] text-burgundy uppercase sm:whitespace-nowrap sm:text-[15px] sm:tracking-[0.08em]">
-              {BRAND.subtitle}
-            </span>
           </a>
 
           {/* Desktop Navigation */}
