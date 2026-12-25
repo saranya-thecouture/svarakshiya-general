@@ -21,6 +21,7 @@ import { TESTIMONIALS } from '../data/testimonials';
 import { BodiceDraftWatermark, HeritageRule, MeasuringTapeDivider } from './AtelierSvgArt';
 import { LotusMedallionDivider, PaisleyCorner, PeacockFlourishMotif } from './HeritageMotifs';
 import { ProgramRegistrationForm } from './ProgramRegistrationForm';
+import { useWorkshopPrice } from '../hooks/useWorkshopPrice';
 
 interface KurtiMasterclassPageProps {
   onNavigate: (path: string, sectionId?: string) => void;
@@ -32,6 +33,11 @@ export function KurtiMasterclassPage({ onNavigate }: KurtiMasterclassPageProps) 
   );
   const [openFaqId, setOpenFaqId] = useState<string | null>(KURTI_MASTERCLASS_FAQS[0]?.id ?? null);
   const nameInputRef = useRef<HTMLInputElement>(null);
+  const { priceDisplay: livePriceDisplay } = useWorkshopPrice(
+    '3-hour-kurti-masterclass',
+    KURTI_MASTERCLASS_META.amountInr,
+    KURTI_MASTERCLASS_META.priceDisplay,
+  );
 
   const activeStage =
     KURTI_MASTERCLASS_STAGES.find((s) => s.id === activeStageId) ?? KURTI_MASTERCLASS_STAGES[1];
@@ -94,7 +100,7 @@ export function KurtiMasterclassPage({ onNavigate }: KurtiMasterclassPageProps) 
 
               <div className="mt-4 flex flex-wrap items-baseline gap-3">
                 <span className="font-noto text-2xl font-extrabold text-gold sm:text-3xl">
-                  {KURTI_MASTERCLASS_META.priceDisplay}
+                  {livePriceDisplay}
                 </span>
                 <span className="font-noto text-sm text-cream/65 line-through">
                   {KURTI_MASTERCLASS_META.strikethroughValue}
@@ -110,7 +116,7 @@ export function KurtiMasterclassPage({ onNavigate }: KurtiMasterclassPageProps) 
                   onClick={scrollToRegister}
                   className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-gold px-7 py-3 font-heading text-sm font-bold text-burgundy shadow-md transition-all hover:-translate-y-0.5 hover:bg-cream"
                 >
-                  Register for {KURTI_MASTERCLASS_META.priceDisplay}
+                  Register for {livePriceDisplay}
                   <ArrowRight
                     className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
                     aria-hidden="true"
@@ -289,7 +295,7 @@ export function KurtiMasterclassPage({ onNavigate }: KurtiMasterclassPageProps) 
                     </span>
                     <div className="flex items-baseline gap-2">
                       <span className="font-noto text-2xl font-extrabold text-burgundy">
-                        {KURTI_MASTERCLASS_META.priceDisplay}
+                        {livePriceDisplay}
                       </span>
                       <span className="font-noto text-xs text-ink-muted line-through">
                         {KURTI_MASTERCLASS_META.strikethroughValue}

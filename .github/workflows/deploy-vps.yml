@@ -55,6 +55,7 @@ jobs:
       - name: Build Landing SPA
         env:
           VITE_PLATFORM_URL: ${{ vars.VITE_PLATFORM_URL || (inputs.target == 'production' && 'https://learn.svarakshiya.com' || 'https://learn.svarakshiya.io') }}
+          VITE_API_URL: ${{ vars.VITE_API_URL || (inputs.target == 'production' && 'https://learn.svarakshiya.com' || 'https://learn.svarakshiya.io') }}
           VITE_GA_MEASUREMENT_ID: ${{ vars.VITE_GA_MEASUREMENT_ID || '' }}
         run: bun run build
 
