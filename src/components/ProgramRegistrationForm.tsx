@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2, Mail, MessageCircle } from 'lucide-react';
 import { COUNTRY_CODES } from '../data/blouseMasterclass';
 import { API_BASE_URL, BRAND } from '../config/platform';
+import { useWorkshopPrice } from '../hooks/useWorkshopPrice';
 
 export type SkillLevel = 'Beginner' | 'Intermediate' | 'Advanced';
 export type MasterclassProgramSlug = '2-day-blouse-masterclass' | '3-hour-kurti-masterclass';
@@ -88,11 +89,13 @@ function loadRazorpayScript(): Promise<boolean> {
 export function ProgramRegistrationForm({
   program,
   programTitle,
+  amountInr,
   priceDisplay,
   idPrefix = 'reg',
   onNavigate,
   nameInputRef,
 }: ProgramRegistrationFormProps) {
+  const { priceDisplay: livePriceDisplay } = useWorkshopPrice(program, amountInr, priceDisplay);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [countryCode, setCountryCode] = useState('+91');
@@ -304,7 +307,7 @@ export function ProgramRegistrationForm({
           </div>
           <div className="flex flex-wrap justify-between gap-2 border-t border-gold/30 pt-2">
             <dt className="font-semibold text-ink-muted">Course Fee</dt>
-            <dd className="font-noto font-bold text-burgundy">{priceDisplay}</dd>
+            <dd className="font-noto font-bold text-burgundy">{livePriceDisplay}</dd>
           </div>
         </dl>
 
@@ -547,7 +550,7 @@ export function ProgramRegistrationForm({
           ) : (
             <>
               <span>
-                Proceed to Pay — <span className="font-noto">{priceDisplay}</span>
+                Proceed to Pay — <span className="font-noto">{livePriceDisplay}</span>
               </span>
               <ArrowRight
                 className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
