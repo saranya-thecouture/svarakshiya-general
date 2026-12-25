@@ -46,6 +46,43 @@
         }
       }
     },
+    "/2-day-blouse-masterclass": {
+      "title": "2-Day Live Blouse Masterclass — Svarakshiya Institute of Fashion Technology",
+      "description": "Master drafting, cutting, construction, and finishing for a Deep Neck 3-Dart Choli Blouse. Live on Zoom on 9 & 10 January 2027 (IST) with 5 technical resources, 2-month community, WhatsApp mentor support, and 60-day recordings. Course fee ₹1,999/-.",
+      "canonicalPath": "/2-day-blouse-masterclass",
+      "courseSchema": {
+        "@context": "https://schema.org",
+        "@type": "Course",
+        "@id": "https://svarakshiya.com/2-day-blouse-masterclass#course",
+        "name": "2-Day Live Blouse Masterclass: Deep Neck – 3-Dart Choli Blouse",
+        "description": "A focused two-day live Zoom masterclass covering measurements, contouring, 3-dart cup drafting, fabric cutting, construction, and finishing for a Deep Neck 3-Dart Choli Blouse.",
+        "url": "https://svarakshiya.com/2-day-blouse-masterclass",
+        "inLanguage": ["en", "ta"],
+        "provider": {
+          "@type": "EducationalOrganization",
+          "name": "Svarakshiya Institute of Fashion Technology",
+          "sameAs": "https://svarakshiya.com/"
+        },
+        "instructor": {
+          "@type": "Person",
+          "name": "Saranya Rambhilash"
+        },
+        "hasCourseInstance": {
+          "@type": "CourseInstance",
+          "courseMode": "online",
+          "startDate": "2027-01-09",
+          "endDate": "2027-01-10"
+        },
+        "offers": {
+          "@type": "Offer",
+          "category": "Paid",
+          "price": "1999",
+          "priceCurrency": "INR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://svarakshiya.com/2-day-blouse-masterclass"
+        }
+      }
+    },
     "/pricing": {
       "title": "Pricing — Svarakshiya Institute of Fashion Technology",
       "description": "Transparent INR pricing for the 3-Hour Kurti Pattern Making Masterclass (₹199/-) and the 21-Day Kurti Mastery Challenge (₹7,999/-, complete value ₹22,990/-).",

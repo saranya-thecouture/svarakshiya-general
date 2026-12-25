@@ -40,11 +40,11 @@ function BackToHomeButton({ onNavigate }: { onNavigate: (path: string) => void }
 export function LegalPage({ route, onNavigate, onOpenPortalModal }: LegalPageProps) {
   const renderPricing = () => (
     <>
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+      <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {PRICING_TIERS.map((tier) => (
           <article
             key={tier.name}
-            className={`flex flex-col rounded-3xl p-7 shadow-sm sm:p-8 ${
+            className={`flex flex-col rounded-3xl p-6 shadow-sm sm:p-7 ${
               tier.status === 'available'
                 ? 'border-[1.5px] border-gold/70 bg-white text-ink'
                 : 'border-2 border-gold bg-burgundy text-cream'
@@ -140,27 +140,27 @@ export function LegalPage({ route, onNavigate, onOpenPortalModal }: LegalPagePro
                     event.preventDefault();
                     onNavigate(tier.internalRoute!);
                   }}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 font-heading text-sm font-extrabold text-ink transition-opacity hover:brightness-105"
+                  className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gold px-4 py-3 font-heading text-[13px] font-extrabold text-ink transition-opacity hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
                 >
                   {tier.ctaLabel}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
               ) : tier.ctaHref ? (
                 <a
                   href={tier.ctaHref}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-burgundy px-6 py-3.5 font-heading text-sm font-bold text-cream transition-colors hover:bg-burgundy-hover"
+                  className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-burgundy px-4 py-3 font-heading text-[13px] font-bold text-cream transition-colors hover:bg-burgundy-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
                 >
                   {tier.ctaLabel}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
               ) : (
                 <button
                   type="button"
                   onClick={() => onOpenPortalModal('courses')}
-                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 font-heading text-sm font-extrabold text-ink transition-opacity hover:brightness-105"
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gold px-4 py-3 font-heading text-[13px] font-extrabold text-ink transition-opacity hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
                 >
                   {tier.ctaLabel}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </button>
               )}
             </div>
@@ -447,7 +447,11 @@ export function LegalPage({ route, onNavigate, onOpenPortalModal }: LegalPagePro
 
   return (
     <main className="heritage-cream-bg min-h-[70vh] py-12 sm:py-16">
-      <div className="stage-fade mx-auto max-w-5xl px-5 sm:px-6 lg:px-8">
+      <div
+        className={`stage-fade mx-auto px-5 sm:px-6 lg:px-8 ${
+          route === '/pricing' ? 'max-w-6xl' : 'max-w-5xl'
+        }`}
+      >
         <BackToHomeButton onNavigate={onNavigate} />
 
         <div className="mt-7">

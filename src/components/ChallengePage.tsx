@@ -465,8 +465,8 @@ export function ChallengePage({ onNavigate }: ChallengePageProps) {
             ))}
           </ol>
 
-          {/* Compact Mentor Introduction for Direct Instagram/WhatsApp Visitors */}
-          <div className="mt-8 flex flex-col items-center gap-4 rounded-2xl border border-gold/50 bg-cream-muted/65 p-5 sm:flex-row sm:gap-5 sm:p-6">
+          {/* Mentor Introduction for Direct Instagram/WhatsApp Visitors */}
+          <div className="mt-8 flex flex-col items-center gap-6 rounded-3xl border border-gold/55 bg-cream-muted/65 p-6 sm:flex-row sm:gap-8 sm:p-8">
             <img
               src="/images/saranya-mentor-navy.jpg"
               alt={`${BRAND.mentorName}, ${BRAND.role}`}
@@ -474,13 +474,13 @@ export function ChallengePage({ onNavigate }: ChallengePageProps) {
               height={1024}
               loading="lazy"
               decoding="async"
-              className="h-20 w-20 shrink-0 rounded-full border-2 border-gold object-cover object-top"
+              className="h-44 w-44 shrink-0 rounded-full border-[3px] border-gold object-cover object-center shadow-md sm:h-52 sm:w-52 lg:h-56 lg:w-56"
             />
             <div className="text-center sm:text-left">
-              <p className="font-heading text-sm font-bold text-burgundy">
+              <p className="font-heading text-base font-bold text-burgundy sm:text-lg">
                 Guided by {BRAND.mentorName} ({BRAND.mentorInstagramHandle})
               </p>
-              <p className="mt-1 font-body text-[13px] leading-relaxed text-ink">
+              <p className="mt-2 font-body text-sm leading-relaxed text-ink sm:text-[15px]">
                 With 10+ years of experience in pattern making and garment construction, Saranya
                 teaches real body measurements, repeatable drafting steps, and common fit
                 corrections. Her social channels bring together a 140K+ community of sewing

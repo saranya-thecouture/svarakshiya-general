@@ -1,5 +1,6 @@
+import { BLOUSE_MASTERCLASS_META } from '../data/blouseMasterclass';
 import { CHALLENGE_PRICING } from '../data/challenge';
-import { BRAND, CHALLENGE_ROUTE, MASTERCLASS_URL } from './platform';
+import { BLOUSE_MASTERCLASS_ROUTE, BRAND, CHALLENGE_ROUTE, MASTERCLASS_URL } from './platform';
 
 export type ComplianceRoute =
   | '/pricing'
@@ -92,6 +93,23 @@ export const PRICING_TIERS: PricingTier[] = [
     status: 'featured',
     ctaLabel: 'Explore 21-Day Challenge',
     internalRoute: CHALLENGE_ROUTE,
+  },
+  {
+    name: '2-Day Live Blouse Masterclass',
+    badge: 'Live Zoom • 9 & 10 Jan 2027',
+    priceDisplay: BLOUSE_MASTERCLASS_META.actualPrice,
+    anchorDisplay: BLOUSE_MASTERCLASS_META.strikethroughValue,
+    billingNote: `Deep Neck – 3-Dart Choli Blouse • Live on Zoom (IST) • Bonus worth ${BLOUSE_MASTERCLASS_META.bonusTotalValue} — Free • 60-day recording access`,
+    description:
+      'A focused two-day technical masterclass covering measurements, contouring, 3-dart cup drafting, fabric cutting, construction, and finishing for a Deep Neck 3-Dart Choli Blouse.',
+    features: [
+      'Two live Zoom sessions in Tanglish & English (Beginner to Advanced)',
+      `Bonus worth ${BLOUSE_MASTERCLASS_META.bonusTotalValue} — Free (5 technical resources, 2-Month Learning Community Access & Mentor Support)`,
+      '60-day recording access to revisit both sessions',
+    ],
+    status: 'available',
+    ctaLabel: 'Explore Blouse Masterclass',
+    internalRoute: BLOUSE_MASTERCLASS_ROUTE,
   },
 ];
 
