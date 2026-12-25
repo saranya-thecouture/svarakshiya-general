@@ -8,6 +8,10 @@
       "source": "/2-day-blouse-masterclass",
       "destination": "/2-day-blouse-masterclass/index.html"
     },
+    {
+      "source": "/3hours-kurtipatternmakingmastery",
+      "destination": "/3hours-kurtipatternmakingmastery/index.html"
+    },
     { "source": "/pricing", "destination": "/pricing/index.html" },
     { "source": "/privacy-policy", "destination": "/privacy-policy/index.html" },
     { "source": "/terms", "destination": "/terms/index.html" },

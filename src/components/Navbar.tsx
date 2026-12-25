@@ -4,6 +4,7 @@ import {
   BLOUSE_MASTERCLASS_ROUTE,
   BRAND,
   CHALLENGE_ROUTE,
+  MASTERCLASS_ROUTE,
   platformRoutes,
 } from '../config/platform';
 
@@ -13,10 +14,7 @@ interface NavbarProps {
   currentPath: string;
 }
 
-const HOME_SCROLL_ITEMS = [
-  { id: 'masterclass', label: '3-Hour Masterclass' },
-  { id: 'about', label: 'Meet Saranya' },
-] as const;
+const HOME_SCROLL_ITEMS = [{ id: 'about', label: 'Meet Saranya' }] as const;
 
 export function Navbar({ onNavigate, onOpenPortalModal, currentPath }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -27,6 +25,7 @@ export function Navbar({ onNavigate, onOpenPortalModal, currentPath }: NavbarPro
   const isHome = currentPath === '/';
   const isChallengePage = currentPath === CHALLENGE_ROUTE;
   const isBlousePage = currentPath === BLOUSE_MASTERCLASS_ROUTE;
+  const isMasterclassPage = currentPath === MASTERCLASS_ROUTE;
 
   useEffect(() => {
     const onScroll = () => {
@@ -83,6 +82,12 @@ export function Navbar({ onNavigate, onOpenPortalModal, currentPath }: NavbarPro
     onNavigate(BLOUSE_MASTERCLASS_ROUTE);
   };
 
+  const handleMasterclassClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    setMobileOpen(false);
+    onNavigate(MASTERCLASS_ROUTE);
+  };
+
   const renderStudentLogin = (isMobile = false) => {
     const classes = isMobile
       ? 'inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-burgundy px-4 py-2.5 font-heading text-sm font-semibold text-cream transition-colors hover:bg-burgundy-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy'
@@ -129,22 +134,26 @@ export function Navbar({ onNavigate, onOpenPortalModal, currentPath }: NavbarPro
               setMobileOpen(false);
               onNavigate('/');
             }}
-            className="group flex min-w-0 flex-1 items-center gap-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy sm:gap-3 xl:flex-none xl:shrink-0"
+            className="group flex min-w-0 flex-1 items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy sm:gap-3 xl:flex-none xl:shrink-0"
             aria-label={`${BRAND.name} home`}
           >
-            <div className="h-[48px] w-[72px] shrink-0 overflow-hidden rounded-xl border border-gold/55 bg-burgundy shadow-xs transition-transform duration-200 group-hover:scale-[1.03] sm:h-[56px] sm:w-[84px]">
+            <span className="inline-flex shrink-0 items-center justify-center rounded-xl border border-gold/55 bg-burgundy px-3 py-1.5 shadow-xs transition-transform duration-200 group-hover:scale-[1.03]">
               <img
-                src="/images/full_logo.webp"
+                src="/images/brand-logo.png"
                 alt={BRAND.shortName}
-                width={480}
-                height={316}
                 decoding="async"
-                className="h-full w-full object-cover object-center"
+                className="h-10 w-auto object-contain sm:h-12"
               />
-            </div>
-            <span className="min-w-0 font-heading text-[10px] leading-tight font-bold tracking-[0.06em] text-burgundy uppercase sm:whitespace-nowrap sm:text-[15px] sm:tracking-[0.08em]">
-              {BRAND.subtitle}
             </span>
+            <span aria-hidden="true" className="hidden h-9 w-px shrink-0 bg-gold/55 sm:block" />
+            <div className="hidden min-w-0 leading-[1.2] sm:block">
+              <div className="truncate font-heading text-[11px] font-bold tracking-[0.08em] text-burgundy uppercase sm:text-[11.5px]">
+                Institute of
+              </div>
+              <div className="truncate font-heading text-[11px] font-bold tracking-[0.08em] text-burgundy uppercase sm:text-[11.5px]">
+                Fashion Technology
+              </div>
+            </div>
           </a>
 
           {/* Desktop Navigation */}
@@ -176,6 +185,19 @@ export function Navbar({ onNavigate, onOpenPortalModal, currentPath }: NavbarPro
               }`}
             >
               2-Day Blouse
+            </a>
+
+            <a
+              href={MASTERCLASS_ROUTE}
+              onClick={handleMasterclassClick}
+              aria-current={isMasterclassPage ? 'page' : undefined}
+              className={`relative inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full border px-3 py-2 font-heading text-[12px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy ${
+                isMasterclassPage
+                  ? 'border-gold bg-burgundy text-cream'
+                  : 'border-gold/75 bg-cream-muted/80 text-burgundy hover:border-burgundy hover:bg-burgundy hover:text-cream'
+              }`}
+            >
+              3-Hour Masterclass
             </a>
 
             {HOME_SCROLL_ITEMS.map((item) => {
@@ -253,9 +275,14 @@ export function Navbar({ onNavigate, onOpenPortalModal, currentPath }: NavbarPro
                 2-Day Blouse Masterclass
               </a>
               <a
-                href="/#masterclass"
-                onClick={(event) => handleHomeAnchorClick(event, 'masterclass')}
-                className="inline-flex min-h-[44px] items-center rounded-xl border border-gold/40 bg-white px-3.5 py-2.5 font-heading text-sm font-semibold text-burgundy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
+                href={MASTERCLASS_ROUTE}
+                onClick={handleMasterclassClick}
+                aria-current={isMasterclassPage ? 'page' : undefined}
+                className={`inline-flex min-h-[44px] items-center rounded-xl border px-3.5 py-2.5 font-heading text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy ${
+                  isMasterclassPage
+                    ? 'border-gold bg-burgundy text-cream'
+                    : 'border-gold/70 bg-cream-muted text-burgundy'
+                }`}
               >
                 3-Hour Masterclass
               </a>

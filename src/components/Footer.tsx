@@ -3,7 +3,7 @@ import {
   BLOUSE_MASTERCLASS_ROUTE,
   BRAND,
   CHALLENGE_ROUTE,
-  MASTERCLASS_URL,
+  MASTERCLASS_ROUTE,
   platformRoutes,
 } from '../config/platform';
 
@@ -32,22 +32,24 @@ export function Footer({ onNavigate }: FooterProps) {
             <button
               type="button"
               onClick={() => onNavigate('/')}
-              className="group flex cursor-pointer flex-col items-start text-left"
+              className="group flex cursor-pointer items-center gap-3 text-left"
               aria-label={`${BRAND.name} home`}
             >
-              <div className="h-[104px] w-[158px] overflow-hidden rounded-xl border border-gold/35 bg-burgundy shadow-xs transition-transform duration-200 group-hover:scale-[1.02]">
-                <img
-                  src="/images/full_logo.webp"
-                  alt={BRAND.shortName}
-                  width={480}
-                  height={316}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover object-center"
-                />
-              </div>
-              <div className="mt-2 pl-0.5 font-heading text-[15px] font-semibold tracking-[0.08em] text-gold uppercase">
-                {BRAND.subtitle}
+              <img
+                src="/images/brand-logo.png"
+                alt={BRAND.shortName}
+                loading="lazy"
+                decoding="async"
+                className="h-12 w-auto shrink-0 object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+              />
+              <span aria-hidden="true" className="h-8 w-px shrink-0 bg-gold/45" />
+              <div className="min-w-0 leading-[1.2]">
+                <div className="font-heading text-[11px] font-bold tracking-[0.08em] text-gold uppercase">
+                  Institute of
+                </div>
+                <div className="font-heading text-[11px] font-bold tracking-[0.08em] text-gold uppercase">
+                  Fashion Technology
+                </div>
               </div>
             </button>
 
@@ -122,6 +124,18 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
+                  href={MASTERCLASS_ROUTE}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onNavigate(MASTERCLASS_ROUTE);
+                  }}
+                  className="font-semibold text-gold transition-opacity hover:opacity-85"
+                >
+                  3-Hour Masterclass
+                </a>
+              </li>
+              <li>
+                <a
                   href="/#platform"
                   onClick={(event) => {
                     event.preventDefault();
@@ -129,19 +143,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   }}
                   className="transition-colors hover:text-gold"
                 >
-                  Svarakshiya Learning Platform
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/#masterclass"
-                  onClick={(event) => {
-                    event.preventDefault();
-                    onNavigate('/', 'masterclass');
-                  }}
-                  className="transition-colors hover:text-gold"
-                >
-                  3-Hour Masterclass
+                  Learning Platform Overview
                 </a>
               </li>
               <li>
@@ -175,11 +177,6 @@ export function Footer({ onNavigate }: FooterProps) {
                   </a>
                 </li>
               )}
-              <li>
-                <a href={MASTERCLASS_URL} className="transition-colors hover:text-gold">
-                  View upcoming Masterclass sessions
-                </a>
-              </li>
             </ul>
           </div>
 
