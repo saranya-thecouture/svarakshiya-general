@@ -3,7 +3,7 @@ import {
   BLOUSE_MASTERCLASS_ROUTE,
   BRAND,
   CHALLENGE_ROUTE,
-  MASTERCLASS_URL,
+  MASTERCLASS_ROUTE,
   platformRoutes,
 } from '../config/platform';
 
@@ -122,6 +122,18 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
+                  href={MASTERCLASS_ROUTE}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onNavigate(MASTERCLASS_ROUTE);
+                  }}
+                  className="font-semibold text-gold transition-opacity hover:opacity-85"
+                >
+                  3-Hour Masterclass
+                </a>
+              </li>
+              <li>
+                <a
                   href="/#platform"
                   onClick={(event) => {
                     event.preventDefault();
@@ -129,19 +141,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   }}
                   className="transition-colors hover:text-gold"
                 >
-                  Svarakshiya Learning Platform
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/#masterclass"
-                  onClick={(event) => {
-                    event.preventDefault();
-                    onNavigate('/', 'masterclass');
-                  }}
-                  className="transition-colors hover:text-gold"
-                >
-                  3-Hour Masterclass
+                  Learning Platform Overview
                 </a>
               </li>
               <li>
@@ -175,11 +175,6 @@ export function Footer({ onNavigate }: FooterProps) {
                   </a>
                 </li>
               )}
-              <li>
-                <a href={MASTERCLASS_URL} className="transition-colors hover:text-gold">
-                  View upcoming Masterclass sessions
-                </a>
-              </li>
             </ul>
           </div>
 
