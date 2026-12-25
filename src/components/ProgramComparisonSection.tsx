@@ -1,5 +1,6 @@
-import { ArrowRight } from 'lucide-react';
-import { CHALLENGE_ROUTE } from '../config/platform';
+import { ArrowRight, Calendar } from 'lucide-react';
+import { BLOUSE_MASTERCLASS_ROUTE, CHALLENGE_ROUTE } from '../config/platform';
+import { BLOUSE_MASTERCLASS_META } from '../data/blouseMasterclass';
 import { useReveal } from '../hooks/useReveal';
 import { HeritageRule } from './AtelierSvgArt';
 
@@ -176,6 +177,71 @@ export function ProgramComparisonSection({ onNavigate }: ProgramComparisonSectio
           is the student portal where the 21-Day Challenge is delivered — not a separate third
           program. The 3-Hour Masterclass is optional and not a prerequisite.
         </p>
+
+        {/* Compact Homepage Feature Card: 2-Day Live Blouse Masterclass */}
+        <article className="mt-8 overflow-hidden rounded-3xl border-[1.5px] border-gold/75 bg-white shadow-sm">
+          <div className="grid items-center lg:grid-cols-12">
+            <div className="relative bg-cream lg:col-span-4">
+              <img
+                src={BLOUSE_MASTERCLASS_META.heroImage}
+                alt={BLOUSE_MASTERCLASS_META.heroImageAlt}
+                width={900}
+                height={900}
+                loading="lazy"
+                decoding="async"
+                className="aspect-[16/10] h-full w-full object-cover lg:aspect-square"
+              />
+            </div>
+
+            <div className="p-6 sm:p-7 lg:col-span-8">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex rounded-full bg-burgundy px-3 py-1 font-heading text-[10.5px] font-bold tracking-[0.08em] text-cream uppercase">
+                  Live Blouse Workshop
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/60 bg-cream-muted px-3 py-1 font-body text-[11px] font-semibold text-burgundy">
+                  <Calendar className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                  {BLOUSE_MASTERCLASS_META.dates} • {BLOUSE_MASTERCLASS_META.timeZone}
+                </span>
+              </div>
+
+              <h3 className="mt-3 font-heading text-xl font-bold text-burgundy sm:text-2xl">
+                {BLOUSE_MASTERCLASS_META.title}: {BLOUSE_MASTERCLASS_META.subtitle}
+              </h3>
+
+              <p className="mt-2 max-w-2xl font-body text-[13.5px] leading-relaxed text-ink-muted sm:text-sm">
+                Learn accurate measurements, 3-dart cup contouring, drafting, cutting, construction,
+                and finishing over two live Zoom sessions — with 5 technical resources, 2-month
+                community, WhatsApp mentor support, and 60-day recordings.
+              </p>
+
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap items-baseline gap-2.5">
+                  <span className="font-noto text-base font-medium text-ink-muted line-through">
+                    {BLOUSE_MASTERCLASS_META.strikethroughValue}
+                  </span>
+                  <span className="font-noto text-2xl font-extrabold text-burgundy sm:text-3xl">
+                    {BLOUSE_MASTERCLASS_META.actualPrice}
+                  </span>
+                </div>
+
+                <a
+                  href={BLOUSE_MASTERCLASS_ROUTE}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onNavigate(BLOUSE_MASTERCLASS_ROUTE);
+                  }}
+                  className="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-burgundy px-6 py-2.5 font-heading text-sm font-bold text-cream shadow-xs transition-all hover:-translate-y-0.5 hover:bg-burgundy-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
+                >
+                  Explore 2-Day Blouse Masterclass
+                  <ArrowRight
+                    className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
   );

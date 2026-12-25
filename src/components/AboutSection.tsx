@@ -28,34 +28,29 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
       >
         <div className="rounded-3xl border border-gold/55 bg-white p-6 shadow-xs sm:p-8 lg:p-10">
           <div className="grid items-center gap-7 md:grid-cols-12 md:gap-8">
-            {/* Compact portrait so Hero remains the sole large portrait */}
-            <div className="flex flex-col items-center text-center md:col-span-4 md:items-start md:text-left">
-              <div className="flex items-center gap-4">
-                <div className="shrink-0 rounded-full border-2 border-dashed border-gold p-1.5">
-                  <img
-                    src="/images/saranya-mentor-navy.jpg"
-                    alt={`${BRAND.mentorName}, ${BRAND.role}`}
-                    width={682}
-                    height={1024}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-24 w-24 rounded-full object-cover object-top sm:h-28 sm:w-28"
-                  />
-                </div>
-                <div className="min-w-0 text-left">
-                  <p className="font-heading text-base font-bold text-burgundy">
-                    {BRAND.mentorName}
-                  </p>
-                  <p className="font-body text-xs font-semibold text-ink-muted">
-                    {BRAND.mentorInstagramHandle}
-                  </p>
-                  <p className="mt-1 font-body text-xs text-ink">10+ years of experience</p>
-                  <p className="font-body text-xs font-medium text-ink-muted">
-                    140K+ social community
-                  </p>
-                </div>
+            {/* Prominent mentor portrait stacked above credentials */}
+            <div className="flex flex-col items-center text-center md:col-span-4">
+              <div className="shrink-0 rounded-full border-2 border-dashed border-gold p-2 shadow-sm">
+                <img
+                  src="/images/saranya-mentor-navy.jpg"
+                  alt={`${BRAND.mentorName}, ${BRAND.role}`}
+                  width={682}
+                  height={1024}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-44 w-44 rounded-full object-cover object-center sm:h-52 sm:w-52 lg:h-56 lg:w-56"
+                />
               </div>
-              <p className="mt-3 font-body text-[11px] leading-relaxed text-ink-muted">
+              <div className="mt-4">
+                <p className="font-heading text-lg font-bold text-burgundy">{BRAND.mentorName}</p>
+                <p className="font-body text-xs font-semibold text-ink-muted">
+                  {BRAND.mentorInstagramHandle}
+                </p>
+                <p className="mt-1.5 font-body text-xs font-medium text-ink">
+                  10+ years of experience • 140K+ social community
+                </p>
+              </div>
+              <p className="mt-2.5 max-w-[260px] font-body text-[11px] leading-relaxed text-ink-muted">
                 Community size reflects followers across social platforms, distinct from enrolled
                 student counts or program completions.
               </p>

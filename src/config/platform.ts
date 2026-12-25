@@ -18,6 +18,7 @@ export const BRAND = {
 
 export const MASTERCLASS_URL = 'https://svarakshiya.com/3hours-kurtipatternmakingmastery';
 export const CHALLENGE_ROUTE = '/21-day-kurti-mastery-challenge';
+export const BLOUSE_MASTERCLASS_ROUTE = '/2-day-blouse-masterclass';
 
 /**
  * Single top-level configuration constant for the live Student Learning Platform URL.

@@ -1,5 +1,11 @@
 import { Instagram, Mail, Youtube } from 'lucide-react';
-import { BRAND, CHALLENGE_ROUTE, MASTERCLASS_URL, platformRoutes } from '../config/platform';
+import {
+  BLOUSE_MASTERCLASS_ROUTE,
+  BRAND,
+  CHALLENGE_ROUTE,
+  MASTERCLASS_URL,
+  platformRoutes,
+} from '../config/platform';
 
 interface FooterProps {
   onNavigate: (path: string, sectionId?: string) => void;
@@ -100,6 +106,18 @@ export function Footer({ onNavigate }: FooterProps) {
                   className="font-semibold text-gold transition-opacity hover:opacity-85"
                 >
                   21 Day Kurti Mastery Challenge
+                </a>
+              </li>
+              <li>
+                <a
+                  href={BLOUSE_MASTERCLASS_ROUTE}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onNavigate(BLOUSE_MASTERCLASS_ROUTE);
+                  }}
+                  className="font-semibold text-gold transition-opacity hover:opacity-85"
+                >
+                  2-Day Live Blouse Masterclass
                 </a>
               </li>
               <li>

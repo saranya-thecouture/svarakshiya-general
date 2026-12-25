@@ -4,6 +4,10 @@
       "source": "/21-day-kurti-mastery-challenge",
       "destination": "/21-day-kurti-mastery-challenge/index.html"
     },
+    {
+      "source": "/2-day-blouse-masterclass",
+      "destination": "/2-day-blouse-masterclass/index.html"
+    },
     { "source": "/pricing", "destination": "/pricing/index.html" },
     { "source": "/privacy-policy", "destination": "/privacy-policy/index.html" },
     { "source": "/terms", "destination": "/terms/index.html" },

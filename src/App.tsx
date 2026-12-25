@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
+import { BlouseMasterclassPage } from './components/BlouseMasterclassPage';
 import { ChallengePage } from './components/ChallengePage';
 import { FinalDecisionSection } from './components/FinalDecisionSection';
 import { Footer } from './components/Footer';
@@ -12,7 +13,7 @@ import { PortalModal, type PortalModalIntent } from './components/PortalModal';
 import { ProgramComparisonSection } from './components/ProgramComparisonSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { COMPLIANCE_ROUTES, type ComplianceRoute } from './config/legal';
-import { CHALLENGE_ROUTE } from './config/platform';
+import { BLOUSE_MASTERCLASS_ROUTE, CHALLENGE_ROUTE } from './config/platform';
 import { applyRouteSeo } from './config/seo';
 import { trackPageView } from './lib/analytics';
 
@@ -33,16 +34,19 @@ export function App() {
 
   const activeComplianceRoute = isComplianceRoute(currentPath) ? currentPath : null;
   const isChallengeRoute = currentPath === CHALLENGE_ROUTE;
+  const isBlouseRoute = currentPath === BLOUSE_MASTERCLASS_ROUTE;
 
   useEffect(() => {
     const resolvedPath = isChallengeRoute
       ? CHALLENGE_ROUTE
-      : activeComplianceRoute
-        ? activeComplianceRoute
-        : '/';
+      : isBlouseRoute
+        ? BLOUSE_MASTERCLASS_ROUTE
+        : activeComplianceRoute
+          ? activeComplianceRoute
+          : '/';
     const seo = applyRouteSeo(resolvedPath);
     trackPageView(currentPath, seo.title);
-  }, [activeComplianceRoute, currentPath, isChallengeRoute]);
+  }, [activeComplianceRoute, currentPath, isBlouseRoute, isChallengeRoute]);
 
   useEffect(() => {
     const onPopState = () => {
@@ -102,6 +106,8 @@ export function App() {
 
       {isChallengeRoute ? (
         <ChallengePage onNavigate={handleNavigate} />
+      ) : isBlouseRoute ? (
+        <BlouseMasterclassPage onNavigate={handleNavigate} />
       ) : activeComplianceRoute ? (
         <LegalPage
           route={activeComplianceRoute}
