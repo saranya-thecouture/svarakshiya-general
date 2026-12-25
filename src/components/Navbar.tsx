@@ -137,20 +137,20 @@ export function Navbar({ onNavigate, onOpenPortalModal, currentPath }: NavbarPro
             className="group flex min-w-0 flex-1 items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy sm:gap-3 xl:flex-none xl:shrink-0"
             aria-label={`${BRAND.name} home`}
           >
-            <span className="inline-flex shrink-0 items-center justify-center rounded-xl border border-gold/55 bg-burgundy px-2.5 py-1 shadow-xs transition-transform duration-200 group-hover:scale-[1.03]">
+            <span className="inline-flex shrink-0 items-center justify-center rounded-xl border border-gold/55 bg-burgundy px-3 py-1.5 shadow-xs transition-transform duration-200 group-hover:scale-[1.03]">
               <img
                 src="/images/brand-logo.png"
                 alt={BRAND.shortName}
                 decoding="async"
-                className="h-8 w-auto object-contain sm:h-9"
+                className="h-10 w-auto object-contain sm:h-12"
               />
             </span>
-            <span aria-hidden="true" className="hidden h-7 w-px shrink-0 bg-gold/55 sm:block" />
-            <div className="hidden min-w-0 leading-[1.18] sm:block">
-              <div className="truncate font-heading text-[10px] font-bold tracking-[0.08em] text-burgundy uppercase">
+            <span aria-hidden="true" className="hidden h-9 w-px shrink-0 bg-gold/55 sm:block" />
+            <div className="hidden min-w-0 leading-[1.2] sm:block">
+              <div className="truncate font-heading text-[11px] font-bold tracking-[0.08em] text-burgundy uppercase sm:text-[11.5px]">
                 Institute of
               </div>
-              <div className="truncate font-heading text-[10px] font-bold tracking-[0.08em] text-burgundy uppercase">
+              <div className="truncate font-heading text-[11px] font-bold tracking-[0.08em] text-burgundy uppercase sm:text-[11.5px]">
                 Fashion Technology
               </div>
             </div>
