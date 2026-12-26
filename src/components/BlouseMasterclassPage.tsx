@@ -22,6 +22,7 @@ import { BRAND } from '../config/platform';
 import { BodiceDraftWatermark, HeritageRule, MeasuringTapeDivider } from './AtelierSvgArt';
 import { BlouseRegistrationForm } from './BlouseRegistrationForm';
 import { LotusMedallionDivider, PaisleyCorner, PeacockFlourishMotif } from './HeritageMotifs';
+import { useWorkshopPrice } from '../hooks/useWorkshopPrice';
 
 interface BlouseMasterclassPageProps {
   onNavigate: (path: string, sectionId?: string) => void;
@@ -37,6 +38,11 @@ export function BlouseMasterclassPage({ onNavigate }: BlouseMasterclassPageProps
   const [activeDayId, setActiveDayId] = useState<'day-1' | 'day-2'>(BLOUSE_DAYS[0].id);
   const [openFaqId, setOpenFaqId] = useState<string | null>(BLOUSE_FAQS[0]?.id ?? null);
   const nameInputRef = useRef<HTMLInputElement>(null);
+  const { priceDisplay: livePriceDisplay } = useWorkshopPrice(
+    '2-day-blouse-masterclass',
+    1999,
+    BLOUSE_MASTERCLASS_META.actualPrice,
+  );
 
   const activeDay = BLOUSE_DAYS.find((d) => d.id === activeDayId) ?? BLOUSE_DAYS[0];
 
@@ -103,7 +109,7 @@ export function BlouseMasterclassPage({ onNavigate }: BlouseMasterclassPageProps
                     {BLOUSE_MASTERCLASS_META.strikethroughValue}
                   </span>
                   <span className="font-noto text-3xl font-extrabold text-gold sm:text-[2.25rem]">
-                    {BLOUSE_MASTERCLASS_META.actualPrice}
+                    {livePriceDisplay}
                   </span>
                 </div>
                 <span className="mt-0.5 font-body text-xs text-cream/90">
@@ -514,7 +520,7 @@ export function BlouseMasterclassPage({ onNavigate }: BlouseMasterclassPageProps
                 {BLOUSE_MASTERCLASS_META.strikethroughValue}
               </span>
               <span className="font-noto text-2xl font-extrabold text-gold sm:text-3xl">
-                {BLOUSE_MASTERCLASS_META.actualPrice}
+                {livePriceDisplay}
               </span>
             </div>
           </div>
@@ -635,7 +641,7 @@ export function BlouseMasterclassPage({ onNavigate }: BlouseMasterclassPageProps
                     {BLOUSE_MASTERCLASS_META.strikethroughValue}
                   </span>
                   <span className="font-noto text-5xl font-extrabold text-gold sm:text-[3.25rem]">
-                    {BLOUSE_MASTERCLASS_META.actualPrice}
+                    {livePriceDisplay}
                   </span>
                 </div>
 
