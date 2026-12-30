@@ -162,19 +162,6 @@ export function Navbar({ onNavigate, onOpenPortalModal, currentPath }: NavbarPro
             aria-label="Main navigation"
           >
             <a
-              href={CHALLENGE_ROUTE}
-              onClick={handleChallengeClick}
-              aria-current={isChallengePage ? 'page' : undefined}
-              className={`relative inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full border px-3 py-2 font-heading text-[12px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy ${
-                isChallengePage
-                  ? 'border-gold bg-burgundy text-cream'
-                  : 'border-gold/75 bg-cream-muted/80 text-burgundy hover:border-burgundy hover:bg-burgundy hover:text-cream'
-              }`}
-            >
-              21-Day Challenge
-            </a>
-
-            <a
               href={BLOUSE_MASTERCLASS_ROUTE}
               onClick={handleBlouseClick}
               aria-current={isBlousePage ? 'page' : undefined}
@@ -185,6 +172,19 @@ export function Navbar({ onNavigate, onOpenPortalModal, currentPath }: NavbarPro
               }`}
             >
               2-Day Blouse
+            </a>
+
+            <a
+              href={CHALLENGE_ROUTE}
+              onClick={handleChallengeClick}
+              aria-current={isChallengePage ? 'page' : undefined}
+              className={`relative inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full border px-3 py-2 font-heading text-[12px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy ${
+                isChallengePage
+                  ? 'border-gold bg-burgundy text-cream'
+                  : 'border-gold/75 bg-cream-muted/80 text-burgundy hover:border-burgundy hover:bg-burgundy hover:text-cream'
+              }`}
+            >
+              21-Day Challenge
             </a>
 
             <a
@@ -251,18 +251,6 @@ export function Navbar({ onNavigate, onOpenPortalModal, currentPath }: NavbarPro
           >
             <nav className="flex flex-col gap-2 pb-3" aria-label="Mobile navigation">
               <a
-                href={CHALLENGE_ROUTE}
-                onClick={handleChallengeClick}
-                aria-current={isChallengePage ? 'page' : undefined}
-                className={`inline-flex min-h-[44px] items-center rounded-xl border px-3.5 py-2.5 font-heading text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy ${
-                  isChallengePage
-                    ? 'border-gold bg-burgundy text-cream'
-                    : 'border-gold/70 bg-cream-muted text-burgundy'
-                }`}
-              >
-                21-Day Challenge
-              </a>
-              <a
                 href={BLOUSE_MASTERCLASS_ROUTE}
                 onClick={handleBlouseClick}
                 aria-current={isBlousePage ? 'page' : undefined}
@@ -273,6 +261,18 @@ export function Navbar({ onNavigate, onOpenPortalModal, currentPath }: NavbarPro
                 }`}
               >
                 2-Day Blouse Masterclass
+              </a>
+              <a
+                href={CHALLENGE_ROUTE}
+                onClick={handleChallengeClick}
+                aria-current={isChallengePage ? 'page' : undefined}
+                className={`inline-flex min-h-[44px] items-center rounded-xl border px-3.5 py-2.5 font-heading text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy ${
+                  isChallengePage
+                    ? 'border-gold bg-burgundy text-cream'
+                    : 'border-gold/70 bg-cream-muted text-burgundy'
+                }`}
+              >
+                21-Day Challenge
               </a>
               <a
                 href={MASTERCLASS_ROUTE}
