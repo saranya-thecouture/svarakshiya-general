@@ -285,7 +285,7 @@ export function KurtiMasterclassPage({ onNavigate }: KurtiMasterclassPageProps) 
                   {KURTI_MASTERCLASS_META.title}
                 </h2>
                 <p className="mt-2 font-body text-sm leading-relaxed text-ink-muted">
-                  This masterclass runs as a live batch. Share your details below and we will
+                  This masterclass is taught live. Share your details below and we will
                   send you the dates, the booking link and your WhatsApp community invite as soon
                   as the next session is scheduled. No payment is taken here.
                 </p>

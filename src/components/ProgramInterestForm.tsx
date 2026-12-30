@@ -175,8 +175,8 @@ export function ProgramInterestForm({
         </dl>
 
         <p className="mt-4 font-body text-xs leading-relaxed text-ink-muted">
-          As soon as the next batch is scheduled, we will send you the dates and booking details on
-          this Email ID and WhatsApp number. Nothing has been charged. Questions in the meantime?
+          As soon as this masterclass is scheduled, we will send you the dates and booking details
+          on this Email ID and WhatsApp number. Nothing has been charged. Questions in the meantime?
           Write to{' '}
           <a
             href={`mailto:${BRAND.supportEmail}`}
@@ -274,7 +274,7 @@ export function ProgramInterestForm({
           className="mt-1.5 flex items-center gap-1.5 font-body text-[11.5px] text-ink-muted"
         >
           <Mail className="h-3.5 w-3.5 shrink-0 text-gold" aria-hidden="true" />
-          We will send the next batch dates to this Email ID
+          We will send the masterclass dates to this Email ID
         </p>
         {errors.email && (
           <p id={emailErrorId} role="alert" className="mt-1 font-body text-xs text-burgundy">
@@ -391,7 +391,7 @@ export function ProgramInterestForm({
           ) : (
             <>
               <BellRing className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Notify Me About the Next Batch</span>
+              <span>Notify Me About This Masterclass</span>
               <ArrowRight
                 className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
                 aria-hidden="true"
