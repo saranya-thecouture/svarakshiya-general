@@ -304,7 +304,7 @@ export function KurtiMasterclassPage({ onNavigate }: KurtiMasterclassPageProps) 
                     </div>
                   </div>
                 </div>
-                <div className="mt-5 text-gold/75">
+                <div className="mt-6 flex justify-center text-gold/75">
                   <PeacockFlourishMotif />
                 </div>
               </div>
