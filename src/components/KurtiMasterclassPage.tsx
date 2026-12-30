@@ -285,9 +285,9 @@ export function KurtiMasterclassPage({ onNavigate }: KurtiMasterclassPageProps) 
                   {KURTI_MASTERCLASS_META.title}
                 </h2>
                 <p className="mt-2 font-body text-sm leading-relaxed text-ink-muted">
-                  This masterclass is taught live. Share your details below and we will
-                  send you the dates, the booking link and your WhatsApp community invite as soon
-                  as the next session is scheduled. No payment is taken here.
+                  This masterclass is taught live. Share your details below and we will send you the
+                  dates, the booking link and your WhatsApp community invite as soon as the next
+                  session is scheduled. No payment is taken here.
                 </p>
                 <div className="mt-5 rounded-2xl border border-gold/45 bg-white p-4">
                   <div className="flex items-baseline justify-between">
@@ -304,8 +304,13 @@ export function KurtiMasterclassPage({ onNavigate }: KurtiMasterclassPageProps) 
                     </div>
                   </div>
                 </div>
-                <div className="mt-6 flex justify-center text-gold/75">
-                  <PeacockFlourishMotif />
+                {/* Flanking rules, same treatment as LotusMedallionDivider, so the
+                    motif reads as a divider between the fee and the form rather
+                    than as decoration that happens to sit there. */}
+                <div className="mt-6 flex items-center gap-4 text-gold/75" aria-hidden="true">
+                  <div className="h-px flex-1 bg-current opacity-35" />
+                  <PeacockFlourishMotif className="h-12 w-auto shrink-0" />
+                  <div className="h-px flex-1 bg-current opacity-35" />
                 </div>
               </div>
 
