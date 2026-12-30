@@ -9,7 +9,7 @@ import {
   Sparkles,
   Video,
 } from 'lucide-react';
-import { BRAND } from '../config/platform';
+import { BRAND, MASTERCLASS_ROUTE } from '../config/platform';
 import { MASTERCLASS_BONUSES } from '../data/challenge';
 import {
   KURTI_MASTERCLASS_FAQS,
@@ -20,7 +20,7 @@ import {
 import { TESTIMONIALS } from '../data/testimonials';
 import { BodiceDraftWatermark, HeritageRule, MeasuringTapeDivider } from './AtelierSvgArt';
 import { LotusMedallionDivider, PaisleyCorner, PeacockFlourishMotif } from './HeritageMotifs';
-import { ProgramRegistrationForm } from './ProgramRegistrationForm';
+import { ProgramInterestForm } from './ProgramInterestForm';
 import { useWorkshopPrice } from '../hooks/useWorkshopPrice';
 
 interface KurtiMasterclassPageProps {
@@ -116,7 +116,7 @@ export function KurtiMasterclassPage({ onNavigate }: KurtiMasterclassPageProps) 
                   onClick={scrollToRegister}
                   className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-gold px-7 py-3 font-heading text-sm font-bold text-burgundy shadow-md transition-all hover:-translate-y-0.5 hover:bg-cream"
                 >
-                  Register for {livePriceDisplay}
+                  Show Your Interest
                   <ArrowRight
                     className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
                     aria-hidden="true"
@@ -279,19 +279,20 @@ export function KurtiMasterclassPage({ onNavigate }: KurtiMasterclassPageProps) 
             <div className="grid gap-8 lg:grid-cols-12">
               <div className="lg:col-span-5">
                 <p className="font-heading text-xs font-bold tracking-[0.1em] text-burgundy uppercase">
-                  Reserve Your Seat
+                  Register Your Interest
                 </p>
                 <h2 className="mt-2 font-heading text-2xl font-bold text-burgundy">
                   {KURTI_MASTERCLASS_META.title}
                 </h2>
                 <p className="mt-2 font-body text-sm leading-relaxed text-ink-muted">
-                  Enter your details below to proceed to secure Razorpay checkout. Your WhatsApp
-                  community invite and session confirmation will be sent right after payment.
+                  This masterclass runs as a live batch. Share your details below and we will
+                  send you the dates, the booking link and your WhatsApp community invite as soon
+                  as the next session is scheduled. No payment is taken here.
                 </p>
                 <div className="mt-5 rounded-2xl border border-gold/45 bg-white p-4">
                   <div className="flex items-baseline justify-between">
                     <span className="font-heading text-xs font-bold text-ink-muted uppercase">
-                      Masterclass Fee
+                      Usual Masterclass Fee
                     </span>
                     <div className="flex items-baseline gap-2">
                       <span className="font-noto text-2xl font-extrabold text-burgundy">
@@ -309,12 +310,11 @@ export function KurtiMasterclassPage({ onNavigate }: KurtiMasterclassPageProps) 
               </div>
 
               <div className="lg:col-span-7">
-                <ProgramRegistrationForm
+                <ProgramInterestForm
                   program="3-hour-kurti-masterclass"
                   programTitle={KURTI_MASTERCLASS_META.title}
-                  amountInr={KURTI_MASTERCLASS_META.amountInr}
-                  priceDisplay={KURTI_MASTERCLASS_META.priceDisplay}
                   idPrefix="kurti-mc"
+                  source={MASTERCLASS_ROUTE}
                   onNavigate={onNavigate}
                   nameInputRef={nameInputRef}
                 />
