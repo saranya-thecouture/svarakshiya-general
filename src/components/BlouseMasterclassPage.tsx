@@ -678,6 +678,18 @@ export function BlouseMasterclassPage({ onNavigate }: BlouseMasterclassPageProps
                     </span>
                     <span>{BLOUSE_MASTERCLASS_META.recordingAccess}</span>
                   </li>
+                  <li className="flex items-start gap-2">
+                    <span className="font-noto font-bold text-gold" aria-hidden="true">
+                      ✔
+                    </span>
+                    <span>
+                      <strong className="font-semibold text-white">
+                        Svarakshiya Learning Platform access
+                      </strong>{' '}
+                      — after registration you can sign in and work through the course contents,
+                      materials and community channels
+                    </span>
+                  </li>
                 </ul>
 
                 <p className="mt-5 font-heading text-xs font-bold tracking-[0.12em] text-gold uppercase">
@@ -691,8 +703,9 @@ export function BlouseMasterclassPage({ onNavigate }: BlouseMasterclassPageProps
                   Learner Registration Form
                 </h3>
                 <p className="mt-1 mb-5 font-body text-xs leading-relaxed text-ink-muted">
-                  Enter your details below to reserve your seat. Online payment integration via
-                  Razorpay will connect directly to this form.
+                  Enter your details below to reserve your seat and pay securely via Razorpay.
+                  Right after payment you also get access to the Svarakshiya Learning Platform,
+                  where your course contents and materials are waiting for you.
                 </p>
                 <BlouseRegistrationForm onNavigate={onNavigate} nameInputRef={nameInputRef} />
               </div>
