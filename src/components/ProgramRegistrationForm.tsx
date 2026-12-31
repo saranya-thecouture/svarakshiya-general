@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2, Mail, MessageCircle } from 'lucide-react';
-import { COUNTRY_CODES } from '../data/blouseMasterclass';
+import { WhatsAppNumberField } from './WhatsAppNumberField';
+import { resolveCountry, validateWhatsappDigits } from '../lib/whatsapp';
 import { API_BASE_URL, BRAND } from '../config/platform';
 import { useWorkshopPrice } from '../hooks/useWorkshopPrice';
 
@@ -106,7 +107,7 @@ export function ProgramRegistrationForm({
   const [paymentError, setPaymentError] = useState<string | null>(null);
   const [confirmed, setConfirmed] = useState<ConfirmedEnrollment | null>(null);
 
-  const selectedCountry = COUNTRY_CODES.find((c) => c.code === countryCode) ?? COUNTRY_CODES[0];
+  const selectedCountry = resolveCountry(countryCode);
 
   const validate = (): FormErrors => {
     const nextErrors: FormErrors = {};
@@ -120,19 +121,9 @@ export function ProgramRegistrationForm({
     if (!EMAIL_PATTERN.test(trimmedEmail)) {
       nextErrors.email = 'Please enter a valid Email ID.';
     }
-    if (!digitsOnly) {
-      nextErrors.whatsapp = 'Please enter your WhatsApp number.';
-    } else if (
-      digitsOnly.length < selectedCountry.minDigits ||
-      digitsOnly.length > selectedCountry.maxDigits
-    ) {
-      const lengthHint =
-        selectedCountry.minDigits === selectedCountry.maxDigits
-          ? `${selectedCountry.minDigits} digits`
-          : `${selectedCountry.minDigits}–${selectedCountry.maxDigits} digits`;
-      nextErrors.whatsapp = `Please enter a valid ${lengthHint} WhatsApp number for ${selectedCountry.label}.`;
-    } else if (countryCode === '+91' && !/^[6-9]/.test(digitsOnly)) {
-      nextErrors.whatsapp = 'Indian mobile numbers must start with 6, 7, 8, or 9.';
+    const whatsappError = validateWhatsappDigits(digitsOnly, selectedCountry);
+    if (whatsappError) {
+      nextErrors.whatsapp = whatsappError;
     }
     if (!skillLevel) {
       nextErrors.skillLevel = 'Please select your current skill level.';
@@ -343,9 +334,6 @@ export function ProgramRegistrationForm({
   const emailId = `${idPrefix}-email`;
   const emailHintId = `${idPrefix}-email-hint`;
   const emailErrorId = `${idPrefix}-email-error`;
-  const waId = `${idPrefix}-whatsapp`;
-  const waHintId = `${idPrefix}-wa-hint`;
-  const waErrorId = `${idPrefix}-wa-error`;
   const skillErrorId = `${idPrefix}-skill-error`;
 
   return (
@@ -432,66 +420,20 @@ export function ProgramRegistrationForm({
         )}
       </div>
 
-      <div>
-        <label
-          htmlFor={waId}
-          className="block font-heading text-xs font-bold tracking-[0.04em] text-burgundy uppercase"
-        >
-          WhatsApp Number <span aria-hidden="true">*</span>
-        </label>
-        <div className="mt-1.5 flex flex-col gap-2 sm:flex-row">
-          <select
-            id={`${idPrefix}-country-code`}
-            name="countryCode"
-            aria-label="Country code"
-            value={countryCode}
-            onChange={(e) => {
-              setCountryCode(e.target.value);
-              if (errors.whatsapp) setErrors((prev) => ({ ...prev, whatsapp: undefined }));
-            }}
-            className="min-h-[46px] w-full shrink-0 rounded-xl border border-gold/65 bg-white px-3 py-2.5 font-body text-sm font-medium text-ink hover:border-burgundy/60 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-burgundy sm:w-[148px]"
-          >
-            {COUNTRY_CODES.map((c) => (
-              <option key={`${c.iso}-${c.code}`} value={c.code}>
-                {c.label}
-              </option>
-            ))}
-          </select>
-
-          <input
-            id={waId}
-            name="whatsapp"
-            type="tel"
-            inputMode="numeric"
-            autoComplete="tel-national"
-            required
-            value={whatsappDigits}
-            onChange={(e) => {
-              const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 15);
-              setWhatsappDigits(digitsOnly);
-              if (errors.whatsapp) setErrors((prev) => ({ ...prev, whatsapp: undefined }));
-            }}
-            aria-invalid={Boolean(errors.whatsapp)}
-            aria-describedby={errors.whatsapp ? `${waHintId} ${waErrorId}` : waHintId}
-            placeholder={countryCode === '+91' ? '10-digit mobile number' : 'WhatsApp number'}
-            className={`min-h-[46px] min-w-0 flex-1 rounded-xl border bg-white px-3.5 py-2.5 font-body text-sm text-ink placeholder:text-ink-muted/65 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-burgundy ${
-              errors.whatsapp ? 'border-burgundy' : 'border-gold/65 hover:border-burgundy/60'
-            }`}
-          />
-        </div>
-        <p
-          id={waHintId}
-          className="mt-1.5 flex items-center gap-1.5 font-body text-[11.5px] text-ink-muted"
-        >
-          <MessageCircle className="h-3.5 w-3.5 shrink-0 text-gold" aria-hidden="true" />
-          You will receive important updates via WhatsApp to this number
-        </p>
-        {errors.whatsapp && (
-          <p id={waErrorId} role="alert" className="mt-1 font-body text-xs text-burgundy">
-            {errors.whatsapp}
-          </p>
-        )}
-      </div>
+      <WhatsAppNumberField
+        idPrefix={idPrefix}
+        countryCode={countryCode}
+        onCountryCodeChange={(code) => {
+          setCountryCode(code);
+          if (errors.whatsapp) setErrors((prev) => ({ ...prev, whatsapp: undefined }));
+        }}
+        digits={whatsappDigits}
+        onDigitsChange={(next) => {
+          setWhatsappDigits(next);
+          if (errors.whatsapp) setErrors((prev) => ({ ...prev, whatsapp: undefined }));
+        }}
+        error={errors.whatsapp}
+      />
 
       <fieldset
         aria-invalid={Boolean(errors.skillLevel)}
