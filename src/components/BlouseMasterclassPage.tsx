@@ -18,9 +18,10 @@ import {
   BLOUSE_RESOURCES,
   BLOUSE_SUPPORT_BENEFITS,
 } from '../data/blouseMasterclass';
-import { BRAND } from '../config/platform';
+import { BLOUSE_MASTERCLASS_ROUTE, BRAND } from '../config/platform';
 import { BodiceDraftWatermark, HeritageRule, MeasuringTapeDivider } from './AtelierSvgArt';
 import { BlouseRegistrationForm } from './BlouseRegistrationForm';
+import { ProgramInterestForm } from './ProgramInterestForm';
 import { LotusMedallionDivider, PaisleyCorner, PeacockFlourishMotif } from './HeritageMotifs';
 import { useWorkshopPrice } from '../hooks/useWorkshopPrice';
 
@@ -38,11 +39,14 @@ export function BlouseMasterclassPage({ onNavigate }: BlouseMasterclassPageProps
   const [activeDayId, setActiveDayId] = useState<'day-1' | 'day-2'>(BLOUSE_DAYS[0].id);
   const [openFaqId, setOpenFaqId] = useState<string | null>(BLOUSE_FAQS[0]?.id ?? null);
   const nameInputRef = useRef<HTMLInputElement>(null);
-  const { priceDisplay: livePriceDisplay } = useWorkshopPrice(
+  const { priceDisplay: livePriceDisplay, registrationMode } = useWorkshopPrice(
     '2-day-blouse-masterclass',
     1999,
     BLOUSE_MASTERCLASS_META.actualPrice,
+    'open',
   );
+
+  const takingPayment = registrationMode === 'open';
 
   const activeDay = BLOUSE_DAYS.find((d) => d.id === activeDayId) ?? BLOUSE_DAYS[0];
 
@@ -129,7 +133,7 @@ export function BlouseMasterclassPage({ onNavigate }: BlouseMasterclassPageProps
                   onClick={scrollToRegister}
                   className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-cream px-7 py-3 font-heading text-sm font-bold text-burgundy shadow-lg transition-all hover:-translate-y-0.5 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:w-auto"
                 >
-                  Reserve Your Seat
+                  {takingPayment ? 'Reserve Your Seat' : 'Show Your Interest'}
                   <ArrowRight
                     className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
                     aria-hidden="true"
@@ -624,7 +628,7 @@ export function BlouseMasterclassPage({ onNavigate }: BlouseMasterclassPageProps
               {/* Left Summary Column */}
               <div className="min-w-0 lg:col-span-5">
                 <p className="font-heading text-xs font-bold tracking-[0.14em] text-gold uppercase">
-                  Reserve Your Seat
+                  {takingPayment ? 'Reserve Your Seat' : 'Show Your Interest'}
                 </p>
                 <h2
                   id="blouse-register-heading"
@@ -644,6 +648,12 @@ export function BlouseMasterclassPage({ onNavigate }: BlouseMasterclassPageProps
                     {livePriceDisplay}
                   </span>
                 </div>
+
+                {!takingPayment && (
+                  <p className="mt-2 font-body text-xs text-cream/80">
+                    Usual fee. No payment is taken while registrations are closed.
+                  </p>
+                )}
 
                 <ul className="mt-5 space-y-2 font-body text-xs leading-relaxed text-cream/90 sm:text-[13px]">
                   <li className="flex items-start gap-2">
@@ -700,14 +710,34 @@ export function BlouseMasterclassPage({ onNavigate }: BlouseMasterclassPageProps
               {/* Right Registration Form Card */}
               <div className="min-w-0 rounded-2xl border border-gold/65 bg-cream p-5 text-ink shadow-xl sm:p-7 lg:col-span-7">
                 <h3 className="font-heading text-lg font-bold text-burgundy">
-                  Learner Registration Form
+                  {takingPayment ? 'Learner Registration Form' : 'Register Your Interest'}
                 </h3>
-                <p className="mt-1 mb-5 font-body text-xs leading-relaxed text-ink-muted">
-                  Enter your details below to reserve your seat and pay securely via Razorpay. Right
-                  after payment you also get access to the Svarakshiya Learning Platform, where your
-                  course contents and materials are waiting for you.
-                </p>
-                <BlouseRegistrationForm onNavigate={onNavigate} nameInputRef={nameInputRef} />
+                {takingPayment ? (
+                  <>
+                    <p className="mt-1 mb-5 font-body text-xs leading-relaxed text-ink-muted">
+                      Enter your details below to reserve your seat and pay securely via Razorpay.
+                      Right after payment you also get access to the Svarakshiya Learning Platform,
+                      where your course contents and materials are waiting for you.
+                    </p>
+                    <BlouseRegistrationForm onNavigate={onNavigate} nameInputRef={nameInputRef} />
+                  </>
+                ) : (
+                  <>
+                    <p className="mt-1 mb-5 font-body text-xs leading-relaxed text-ink-muted">
+                      Registrations for this masterclass are closed. Share your details and we will
+                      send you the dates, the booking link and your WhatsApp community invite as
+                      soon as the next session is scheduled.
+                    </p>
+                    <ProgramInterestForm
+                      program="2-day-blouse-masterclass"
+                      programTitle={BLOUSE_MASTERCLASS_META.title}
+                      idPrefix="blouse-interest"
+                      source={BLOUSE_MASTERCLASS_ROUTE}
+                      onNavigate={onNavigate}
+                      nameInputRef={nameInputRef}
+                    />
+                  </>
+                )}
               </div>
             </div>
           </div>

@@ -21,6 +21,7 @@ import { TESTIMONIALS } from '../data/testimonials';
 import { BodiceDraftWatermark, HeritageRule, MeasuringTapeDivider } from './AtelierSvgArt';
 import { LotusMedallionDivider, PaisleyCorner, PeacockFlourishMotif } from './HeritageMotifs';
 import { ProgramInterestForm } from './ProgramInterestForm';
+import { ProgramRegistrationForm } from './ProgramRegistrationForm';
 import { useWorkshopPrice } from '../hooks/useWorkshopPrice';
 
 interface KurtiMasterclassPageProps {
@@ -33,11 +34,14 @@ export function KurtiMasterclassPage({ onNavigate }: KurtiMasterclassPageProps) 
   );
   const [openFaqId, setOpenFaqId] = useState<string | null>(KURTI_MASTERCLASS_FAQS[0]?.id ?? null);
   const nameInputRef = useRef<HTMLInputElement>(null);
-  const { priceDisplay: livePriceDisplay } = useWorkshopPrice(
+  const { priceDisplay: livePriceDisplay, registrationMode } = useWorkshopPrice(
     '3-hour-kurti-masterclass',
     KURTI_MASTERCLASS_META.amountInr,
     KURTI_MASTERCLASS_META.priceDisplay,
+    'closed',
   );
+
+  const takingPayment = registrationMode === 'open';
 
   const activeStage =
     KURTI_MASTERCLASS_STAGES.find((s) => s.id === activeStageId) ?? KURTI_MASTERCLASS_STAGES[1];
@@ -116,7 +120,7 @@ export function KurtiMasterclassPage({ onNavigate }: KurtiMasterclassPageProps) 
                   onClick={scrollToRegister}
                   className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-gold px-7 py-3 font-heading text-sm font-bold text-burgundy shadow-md transition-all hover:-translate-y-0.5 hover:bg-cream"
                 >
-                  Show Your Interest
+                  {takingPayment ? 'Reserve Your Seat' : 'Show Your Interest'}
                   <ArrowRight
                     className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
                     aria-hidden="true"
@@ -279,20 +283,20 @@ export function KurtiMasterclassPage({ onNavigate }: KurtiMasterclassPageProps) 
             <div className="grid gap-8 lg:grid-cols-12">
               <div className="lg:col-span-5">
                 <p className="font-heading text-xs font-bold tracking-[0.1em] text-burgundy uppercase">
-                  Register Your Interest
+                  {takingPayment ? 'Reserve Your Seat' : 'Register Your Interest'}
                 </p>
                 <h2 className="mt-2 font-heading text-2xl font-bold text-burgundy">
                   {KURTI_MASTERCLASS_META.title}
                 </h2>
                 <p className="mt-2 font-body text-sm leading-relaxed text-ink-muted">
-                  This masterclass is taught live. Share your details below and we will send you the
-                  dates, the booking link and your WhatsApp community invite as soon as the next
-                  session is scheduled. No payment is taken here.
+                  {takingPayment
+                    ? 'This masterclass is taught live. Enter your details below to reserve your seat and pay securely, and we will send you the joining link and your WhatsApp community invite.'
+                    : 'This masterclass is taught live. Share your details below and we will send you the dates, the booking link and your WhatsApp community invite as soon as the next session is scheduled. No payment is taken here.'}
                 </p>
                 <div className="mt-5 rounded-2xl border border-gold/45 bg-white p-4">
                   <div className="flex items-baseline justify-between">
                     <span className="font-heading text-xs font-bold text-ink-muted uppercase">
-                      Usual Masterclass Fee
+                      {takingPayment ? 'Masterclass Fee' : 'Usual Masterclass Fee'}
                     </span>
                     <div className="flex items-baseline gap-2">
                       <span className="font-noto text-2xl font-extrabold text-burgundy">
@@ -315,14 +319,26 @@ export function KurtiMasterclassPage({ onNavigate }: KurtiMasterclassPageProps) 
               </div>
 
               <div className="lg:col-span-7">
-                <ProgramInterestForm
-                  program="3-hour-kurti-masterclass"
-                  programTitle={KURTI_MASTERCLASS_META.title}
-                  idPrefix="kurti-mc"
-                  source={MASTERCLASS_ROUTE}
-                  onNavigate={onNavigate}
-                  nameInputRef={nameInputRef}
-                />
+                {takingPayment ? (
+                  <ProgramRegistrationForm
+                    program="3-hour-kurti-masterclass"
+                    programTitle={KURTI_MASTERCLASS_META.title}
+                    amountInr={KURTI_MASTERCLASS_META.amountInr}
+                    priceDisplay={KURTI_MASTERCLASS_META.priceDisplay}
+                    idPrefix="kurti-mc"
+                    onNavigate={onNavigate}
+                    nameInputRef={nameInputRef}
+                  />
+                ) : (
+                  <ProgramInterestForm
+                    program="3-hour-kurti-masterclass"
+                    programTitle={KURTI_MASTERCLASS_META.title}
+                    idPrefix="kurti-mc"
+                    source={MASTERCLASS_ROUTE}
+                    onNavigate={onNavigate}
+                    nameInputRef={nameInputRef}
+                  />
+                )}
               </div>
             </div>
           </div>

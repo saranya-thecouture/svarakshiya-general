@@ -96,7 +96,12 @@ export function ProgramRegistrationForm({
   onNavigate,
   nameInputRef,
 }: ProgramRegistrationFormProps) {
-  const { priceDisplay: livePriceDisplay } = useWorkshopPrice(program, amountInr, priceDisplay);
+  const { priceDisplay: livePriceDisplay } = useWorkshopPrice(
+    program,
+    amountInr,
+    priceDisplay,
+    'open',
+  );
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [countryCode, setCountryCode] = useState('+91');
